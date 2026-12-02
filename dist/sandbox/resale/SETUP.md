@@ -30,9 +30,9 @@ Delete the stock columns, then add these in order:
 | # | Field | Title | Align | Note |
 |---|---|---|---|---|
 | 1 | Quantity (`QUANTITY`) | Quantity | right |  |
-| 2 | Item name | Item | left | Pick the line's item name (e.g. Hardware, Software). If Halo only offers one description field, use it here and see the note on Description. |
-| 3 | Description (`DESCRIPTION`) | Description | left |  |
-| 4 | Price (Sum, excl. tax) (`SUM_PRICE`) | Amount | right | Use the line total before tax (tax prints separately in Tax Total). If only Sum Net Amount is offered, use that. |
+| 2 | Item Name | Item | left | Halo describes this as 'Item name/description'. Check on the test print that it shows the item (e.g. Hardware) and not the same text as Description. |
+| 3 | Description (Long description) (`DESCRIPTION`) | Description | left |  |
+| 4 | Price (Exc Tax) (`SUM_PRICE`) | Amount | right |  |
 
 ### Pages
 

@@ -30,25 +30,24 @@
     },
     {
       "sequence": 2,
-      "field": "Item name",
+      "field": "Item Name",
       "title": "Item",
       "align": "left",
-      "verify": "Pick the line's item name (e.g. Hardware, Software). If Halo only offers one description field, use it here and see the note on Description."
+      "verify": "Halo describes this as 'Item name/description'. Check on the test print that it shows the item (e.g. Hardware) and not the same text as Description."
     },
     {
       "sequence": 3,
-      "field": "Description",
+      "field": "Description (Long description)",
       "systemUse": "DESCRIPTION",
       "title": "Description",
       "align": "left"
     },
     {
       "sequence": 4,
-      "field": "Price (Sum, excl. tax)",
+      "field": "Price (Exc Tax)",
       "systemUse": "SUM_PRICE",
       "title": "Amount",
-      "align": "right",
-      "verify": "Use the line total before tax (tax prints separately in Tax Total). If only Sum Net Amount is offered, use that."
+      "align": "right"
     }
   ],
   "reports": [],
