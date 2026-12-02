@@ -10,10 +10,10 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | `shared/brand.css` | Shared Sparkhound styles, inlined into every template |
 | `shared/footer.html` | Shared footer (website, phone, AR email, page X of Y) |
 | `shared/partials/` | Shared HTML blocks (e.g. To / From) |
-| `config.json` | Remit-to block, footer text, and the Halo id of each shared report |
+| `config.json` | Remit-to block, footer text, and each shared report's Halo id per environment (sandbox / production) |
 | `reports/*.sql` | Shared Report Center reports that fill gaps in Halo's variables (terms, project, period banner, conditional PO and payments) |
 | `templates/<name>/` | Template source: `page-N.html` plus `template.json` (Halo settings, detail columns, row HTML) |
-| `dist/<name>/` | **Paste-ready output** for Halo, with `SETUP.md` step-by-step. Generated, don't edit |
+| `dist/<env>/` | **Paste-ready output** per Halo environment: `reports/*.sql` plus one folder per template with `SETUP.md` step-by-step. Generated, don't edit |
 | `preview/samples/` | Fictional data for previews |
 | `halo-base/` | Unmodified stock Halo templates we started from |
 | `docs/halo-variables.md` | Halo's invoice variable list |
@@ -31,11 +31,14 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 ## Workflow
 
 ```bash
-node tools/build.js                      # regenerate dist/ for all templates
+node tools/build.js --env sandbox        # regenerate dist/sandbox/ for all templates (default env)
+node tools/build.js --env production     # same, for production, once sandbox testing passes
 node tools/preview.js <template> [sample] # render preview/out/<sample>.pdf with fictional data
 ```
 
-To load a template into Halo, follow `dist/<template>/SETUP.md`. The first time, create the shared reports in Report Center, put their ids in `config.json`, and rebuild so the page HTML references the real `$REPORT<id>DATA`.
+Templates are loaded into Halo by hand, sandbox first: follow `dist/sandbox/<template>/SETUP.md`. The first time, create the shared reports in that environment's Report Center, put their ids in `config.json` under that environment, and rebuild so the page HTML references the real `$REPORT<id>DATA`.
+
+The Halo MCP connection used during development points at production and is used read-only. Nothing is written to Halo from here.
 
 ## Go-live checklist (Halo configuration)
 
