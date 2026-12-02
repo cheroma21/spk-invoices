@@ -29,10 +29,9 @@ Delete the stock columns, then add these in order:
 
 | # | Field | Title | Align | Note |
 |---|---|---|---|---|
-| 1 | Quantity (`QUANTITY`) | Quantity | right |  |
-| 2 | Item Name | Item | left | Halo describes this as 'Item name/description'. Check on the test print that it shows the item (e.g. Hardware) and not the same text as Description. |
-| 3 | Description (Long description) (`DESCRIPTION`) | Description | left |  |
-| 4 | Price (Exc Tax) (`SUM_PRICE`) | Amount | right |  |
+| 1 | Quantity (`QUANTITY`) | Qty | right |  |
+| 2 | Description (Long description) (`DESCRIPTION`) | Description | left |  |
+| 3 | Price (Exc Tax) (`SUM_PRICE`) | Amount | right |  |
 
 ### Pages
 
@@ -53,10 +52,11 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - [ ] Logo, INVOICE title, green rules and footer render; footer shows "Page 1 of 1".
 - [ ] Remit To, Bill To and the Total Due box (amount + due date) sit side by side.
 - [ ] Subheader row shows Due Date, PO #, Project (invoice Reference) and Memo (invoice note). Blank ones just print empty.
-- [ ] Quantity, Item, Description and Amount line up under their headers; rows alternate shading.
+- [ ] Qty, Description and Amount line up under their headers; rows alternate shading.
 - [ ] Subtotal + Tax Total = invoice total; Paid/Credited and Amount Due are correct after recording a payment.
 - [ ] "Thank you for the business!" prints left of the totals.
 - [ ] Currency shows in US dollars (Halo home currency must be USD).
+- [ ] Halo's item group row (e.g. "Pax 8 Items") prints above its lines as the category heading.
 
 ## Notes
 
@@ -64,3 +64,4 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.
 - Project prints the invoice's Reference field. Put the project name there when raising resale invoices.
 - No barcode, per the shared design.
+- No Item column: Halo's Item Name repeats the product description. The item group row Halo prints above each group stands in for NetSuite's Item (Hardware, Software).

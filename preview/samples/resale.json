@@ -21,22 +21,29 @@
   },
   "lines": [
     [
-      "2",
+      "",
       "Hardware",
+      ""
+    ],
+    [
+      "2",
       "27\" Full HD monitor, black",
       "$420.00"
     ],
     [
-      "25",
-      "Microsoft 365 Business Basic",
-      "Microsoft 365 Business Basic, annual commitment, monthly billing",
-      "$115.50"
-    ],
-    [
       "1",
       "Compact workstation, 32 GB RAM, three-year onsite support",
-      "Compact workstation, 32 GB RAM, three-year onsite support",
       "$1,600.00"
+    ],
+    [
+      "",
+      "Software",
+      ""
+    ],
+    [
+      "25",
+      "Microsoft 365 Business Basic, annual commitment, monthly billing",
+      "$115.50"
     ]
   ]
 }
