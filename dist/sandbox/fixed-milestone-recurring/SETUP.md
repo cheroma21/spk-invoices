@@ -49,7 +49,7 @@ In **Configuration → Reporting → PDF Templates** (type Invoices), create a t
 | Margin | 10 |
 | Include Header | No |
 | Include Footer | Yes, HTML |
-| Footer Height | 20 |
+| Footer Height | 50 |
 | Override page width (inches) | 8.5 |
 | Override page height (inches) | 11 |
 

@@ -59,7 +59,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
   await tab.pdf({
     path: path.join(outDir, `${sampleName}.pdf`),
     format: 'Letter',
-    margin: { top: '0.14in', right: '0.14in', bottom: '18mm', left: '0.14in' },
+    margin: { top: '0.14in', right: '0.14in', bottom: '0.9in', left: '0.14in' },
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: `<div style="width:100%; padding:0 0.53in; -webkit-print-color-adjust:exact;">${footer}</div>`,

@@ -7,7 +7,7 @@ body { margin: 0; background: #ffffff; color: #171f27; font-family: Arial, Helve
 /* Halo pages have no doctype, so renderers may use quirks mode, where tables don't inherit font settings. */
 table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 /* Halo applies only a ~10pt page margin to the body but insets its footer ~38pt; pad the body so both line up. */
-.inv { padding: 0 27pt; }
+.inv { padding: 26pt 27pt 0 27pt; }  /* top: ~0.5in from the page edge with Halo's 10pt margin */
 
 /* Top bar: logo left, INVOICE right, dark green rule below */
 .inv-top { width: 100%; border-collapse: collapse; border-bottom: 2px solid #003830; }
