@@ -1,0 +1,20 @@
+{
+  "_comment": "Shared settings for every SPK invoice template. After creating each report in Halo's Report Center, put its id here and re-run the build.",
+  "remitBlock": [
+    "Sparkhound",
+    "Remit to:",
+    "P.O. Box 53885",
+    "Lafayette, LA 70505-3885",
+    "225-216-1500"
+  ],
+  "footer": {
+    "text": "sparkhound.com &nbsp;|&nbsp; 225-216-1500 &nbsp;|&nbsp; accountsreceivable@sparkhound.com",
+    "pageLabel": "Page {page} of {total-pages}"
+  },
+  "reports": {
+    "header_facts": { "file": "reports/spk-invoice-header-facts.sql", "haloName": "SPK Invoice - Header Facts", "id": null },
+    "period_banner": { "file": "reports/spk-invoice-period-banner.sql", "haloName": "SPK Invoice - Period Banner", "id": null },
+    "project_name": { "file": "reports/spk-invoice-project-name.sql", "haloName": "SPK Invoice - Project Name", "id": null },
+    "payments": { "file": "reports/spk-invoice-payments.sql", "haloName": "SPK Invoice - Payments To Date", "id": null }
+  }
+}

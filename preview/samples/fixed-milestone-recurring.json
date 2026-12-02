@@ -1,0 +1,86 @@
+{
+  "_comment": "Fictional data: a recurring managed-services invoice that has a Customer PO and has been paid (banner, PO and payment rows all show).",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "INVOICEID": "200123",
+    "INVOICEDATE": "11/02/2026",
+    "INVOICENOTE": "",
+    "AREA": "Example Holdings, Inc.",
+    "INVOICEADDRESS1": "Attn: Accounts Payable",
+    "INVOICEADDRESS2": "100 Sample Street, Suite 200",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, LA",
+    "INVOICEPOSTCODE": "70000",
+    "INVOICETOTAL": "US$8,750.00"
+  },
+  "reports": {
+    "header_facts": {
+      "columns": [
+        "Label",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Terms:",
+          "Net 30"
+        ],
+        [
+          "Project:",
+          "Managed Services - Example"
+        ],
+        [
+          "Customer PO:",
+          "PO 000-0001234"
+        ]
+      ]
+    },
+    "period_banner": {
+      "columns": [
+        "Period"
+      ],
+      "rows": [
+        [
+          "November 2026 Services"
+        ]
+      ]
+    },
+    "project_name": {
+      "columns": [
+        "Project"
+      ],
+      "rows": [
+        [
+          "Managed Services - Example"
+        ]
+      ]
+    },
+    "payments": {
+      "columns": [
+        "Label",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Total payments to date",
+          "US$8,750.00"
+        ],
+        [
+          "Balance due",
+          "US$0.00"
+        ]
+      ]
+    }
+  },
+  "lines": [
+    [
+      "",
+      "Monthly Backup Service: Servers (3), Mailboxes (40)",
+      "US$1,250.00"
+    ],
+    [
+      "",
+      "Monthly Managed Services Fee (50 users)",
+      "US$7,500.00"
+    ]
+  ]
+}

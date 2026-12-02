@@ -1,0 +1,51 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="inv">
+
+  <table class="inv-top">
+    <tr>
+      <td><img class="inv-logo" src="$ORLOGOSRC" alt="Sparkhound"></td>
+      <td class="inv-title">INVOICE</td>
+    </tr>
+  </table>
+
+  <div class="inv-meta">
+    <div><span class="k">Invoice #</span> $INVOICEID</div>
+    <div><span class="k">Date:</span> $INVOICEDATE{MM/dd/yyyy}</div>
+    <table class="rpt rpt-facts">{{REPORT:header_facts}}</table>
+  </div>
+
+  {{PARTIAL:to-from}}
+
+  <table class="rpt banner">{{REPORT:period_banner}}</table>
+  <div class="note">$INVOICENOTE</div>
+
+  <table class="lines">
+    <thead>
+      <tr>
+        <th style="width:28%">Project</th>
+        <th style="width:12%">Date</th>
+        <th>Description</th>
+        <th class="num" style="width:16%">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group"><td colspan="4"><table class="rpt">{{REPORT:project_name}}</table></td></tr>
+      $INVOICELINES
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr class="grand"><td>Total</td><td class="num">$INVOICETOTAL</td></tr>
+  </table>
+  <table class="rpt rpt-pay">{{REPORT:payments}}</table>
+
+</div>
+</body>
+</html>

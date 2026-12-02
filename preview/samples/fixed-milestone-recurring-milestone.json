@@ -1,0 +1,74 @@
+{
+  "_comment": "Fictional data: a one-off milestone invoice with Additional Text, no PO, unpaid (no banner, no PO row, no payment rows).",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "INVOICEID": "200124",
+    "INVOICEDATE": "10/02/2026",
+    "INVOICENOTE": "Milestone billing per SOW section 4.\nStage 1 - $20,000 | Stage 2 - $25,000",
+    "AREA": "Sample Research Institute",
+    "INVOICEADDRESS1": "200 Example Avenue",
+    "INVOICEADDRESS2": "",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Sometown, LA",
+    "INVOICEPOSTCODE": "70001",
+    "INVOICETOTAL": "US$45,000.00"
+  },
+  "reports": {
+    "header_facts": {
+      "columns": [
+        "Label",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Terms:",
+          "Net 30"
+        ],
+        [
+          "Project:",
+          "Digital Strategy and Development Program"
+        ]
+      ]
+    },
+    "period_banner": {
+      "columns": [
+        "Period"
+      ],
+      "rows": []
+    },
+    "project_name": {
+      "columns": [
+        "Project"
+      ],
+      "rows": [
+        [
+          "Digital Strategy and Development Program"
+        ]
+      ]
+    },
+    "payments": {
+      "columns": [
+        "Label",
+        "Value"
+      ],
+      "rows": []
+    }
+  },
+  "lines": [
+    [
+      "10/01/2026",
+      "Stage 1 - Design Complete 100%",
+      "US$20,000.00"
+    ],
+    [
+      "10/01/2026",
+      "Stage 2 - Build 60%",
+      "US$15,000.00"
+    ],
+    [
+      "10/01/2026",
+      "Stage 2 - Testing 40%",
+      "US$10,000.00"
+    ]
+  ]
+}

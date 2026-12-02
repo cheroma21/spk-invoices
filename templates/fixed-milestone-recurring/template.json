@@ -1,0 +1,31 @@
+{
+  "haloName": "SPK - Fixed / Milestone / Recurring",
+  "usedFor": "Projects (fixed fee, milestone, recurring) and Managed Services. NetSuite form 178 today.",
+  "base": "Basic Invoice Pdf (Halo template id 6)",
+  "settings": {
+    "Type": "Invoice",
+    "Orientation": "Portrait",
+    "Margin": 10,
+    "Include Header": "No",
+    "Include Footer": "Yes, HTML",
+    "Footer Height": 20
+  },
+  "pages": [
+    {
+      "name": "Invoice",
+      "source": "page-1.html",
+      "subhtml": "<tr>\n\t<td></td>$DETAILSLINE\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t<td></td>$DETAILSLINE\n</tr>"
+    }
+  ],
+  "detailColumns": [
+    { "sequence": 1, "field": "Start Date", "title": "Date", "align": "left", "verify": "Pick the line's start/milestone date field in Halo's column dropdown; the stock templates only show Description/Quantity/Unit Price/Tax/Price." },
+    { "sequence": 2, "field": "Description", "systemUse": "DESCRIPTION", "title": "Description", "align": "left" },
+    { "sequence": 3, "field": "Price (Sum Net Amount)", "systemUse": "SUM_NETAMOUNT", "title": "Total", "align": "right" }
+  ],
+  "reports": ["header_facts", "period_banner", "project_name", "payments"],
+  "notes": [
+    "Each invoice line's first cell (Project) is left blank on purpose: the project name prints once in the group row above the lines, as on today's invoices.",
+    "Columns follow Accounting's spec (Project | Milestone Date | Description | Total). Today's PDFs also show an always-empty Notes column on some invoices; it's been left out."
+  ]
+}

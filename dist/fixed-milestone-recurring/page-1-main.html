@@ -1,0 +1,125 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+/* Sparkhound invoice styles: shared by every SPK invoice template.
+   Brand: Dark Green #003830, Sparkhound Green #81BE41 (accent only), Off White #F6F6F6, Black #171f27.
+   Arial is the brand's approved fallback for Interstate (not available to Halo's PDF renderer).
+   Layout uses tables rather than flexbox, which PDF renderers handle more reliably. */
+
+body { margin: 0; background: #ffffff; color: #171f27; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; }
+/* Halo pages have no doctype, so renderers may use quirks mode, where tables don't inherit font settings. */
+table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
+.inv { padding: 0 2px; }
+
+/* Top bar: logo left, INVOICE right, dark green rule below */
+.inv-top { width: 100%; border-collapse: collapse; border-bottom: 2px solid #003830; }
+.inv-top td { vertical-align: bottom; padding: 0 0 8px 0; }
+.inv-logo { max-height: 44px; }
+.inv-title { text-align: right; font-family: "Arial Black", Arial, Helvetica, sans-serif; font-weight: 900; font-size: 22pt; color: #003830; letter-spacing: 1px; }
+
+/* Invoice facts: Invoice #, Date, then report rows (Terms, Project, Customer PO) */
+.inv-meta { margin-top: 12px; line-height: 1.5; }
+.inv-meta .k, .rpt-facts td:first-child { font-weight: bold; color: #003830; }
+.rpt-facts td { line-height: 1.5; }
+.rpt-facts td:first-child { padding-right: 4px; }
+
+/* To / From */
+.addr { width: 100%; border-collapse: collapse; margin-top: 14px; }
+.addr td { width: 50%; vertical-align: top; line-height: 1.4; padding-right: 18px; }
+.addr .lbl { font-weight: bold; color: #003830; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.5px;
+             border-bottom: 1px solid #81BE41; padding-bottom: 2px; margin-bottom: 4px; }
+
+/* Report slots: Halo renders a report as table rows with a header row; we only want the values */
+.rpt { border-collapse: collapse; }
+.rpt th { display: none; }
+.rpt td { padding: 0 6px 0 0; }
+
+/* Period banner + Accounting's Additional Text */
+.banner { margin-top: 16px; }
+.banner td { font-weight: bold; font-size: 11pt; color: #003830; }
+.note { margin-top: 6px; white-space: pre-line; }
+
+/* Line items */
+.lines { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.lines thead { display: table-header-group; }
+.lines thead th { background: #003830; color: #ffffff; font-weight: bold; text-align: left; padding: 6px 8px; font-size: 9pt; }
+.lines td { padding: 5px 8px; vertical-align: top; border-bottom: 1px solid #e3e3e3; }
+.lines tr { page-break-inside: avoid; }
+.lines tr.alt td { background: #F6F6F6; }
+.lines tr.group > td { font-weight: bold; color: #003830; border-bottom: 1px solid #81BE41; }
+.lines tr.group .rpt td { padding: 0; font-weight: bold; color: #003830; }
+.num, .lines thead th.num { text-align: right; white-space: nowrap; }
+
+/* Totals */
+.totals { margin-left: auto; border-collapse: collapse; margin-top: 10px; }
+.totals td { padding: 4px 8px; text-align: right; }
+.totals tr.grand td { font-weight: bold; font-size: 11pt; color: #003830; border-top: 2px solid #81BE41; }
+.rpt-pay { margin-left: auto; }
+.rpt-pay td { padding: 3px 8px; text-align: right; }
+</style>
+</head>
+<body>
+<div class="inv">
+
+  <table class="inv-top">
+    <tr>
+      <td><img class="inv-logo" src="$ORLOGOSRC" alt="Sparkhound"></td>
+      <td class="inv-title">INVOICE</td>
+    </tr>
+  </table>
+
+  <div class="inv-meta">
+    <div><span class="k">Invoice #</span> $INVOICEID</div>
+    <div><span class="k">Date:</span> $INVOICEDATE{MM/dd/yyyy}</div>
+    <table class="rpt rpt-facts">$REPORT_HEADER_FACTS_ID_DATA</table>
+  </div>
+
+  <table class="addr">
+  <tr>
+    <td>
+      <div class="lbl">To</div>
+      <div>$AREA</div>
+      <div>$INVOICEADDRESS1</div>
+      <div>$INVOICEADDRESS2</div>
+      <div>$INVOICEADDRESS3</div>
+      <div>$INVOICEADDRESS4 $INVOICEPOSTCODE</div>
+    </td>
+    <td>
+      <div class="lbl">From</div>
+      <div>Sparkhound</div>
+      <div>Remit to:</div>
+      <div>P.O. Box 53885</div>
+      <div>Lafayette, LA 70505-3885</div>
+      <div>225-216-1500</div>
+    </td>
+  </tr>
+</table>
+
+  <table class="rpt banner">$REPORT_PERIOD_BANNER_ID_DATA</table>
+  <div class="note">$INVOICENOTE</div>
+
+  <table class="lines">
+    <thead>
+      <tr>
+        <th style="width:28%">Project</th>
+        <th style="width:12%">Date</th>
+        <th>Description</th>
+        <th class="num" style="width:16%">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group"><td colspan="4"><table class="rpt">$REPORT_PROJECT_NAME_ID_DATA</table></td></tr>
+      $INVOICELINES
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr class="grand"><td>Total</td><td class="num">$INVOICETOTAL</td></tr>
+  </table>
+  <table class="rpt rpt-pay">$REPORT_PAYMENTS_ID_DATA</table>
+
+</div>
+</body>
+</html>
+
