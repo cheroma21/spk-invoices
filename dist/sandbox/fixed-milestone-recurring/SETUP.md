@@ -39,7 +39,7 @@ Or, without rebuilding, find-and-replace each placeholder in `page-*-main.html`:
 
 ## Step 3: Create the template
 
-In **Configuration → Billing → Templates** (invoice PDF templates), copy or create a template and set:
+In **Configuration → Reporting → PDF Templates** (type Invoices), create a template and set:
 
 | Setting | Value |
 |---|---|
@@ -73,7 +73,7 @@ Page 1 "Invoice":
 
 ### Reports
 
-In the template's Reports section, add each report from Step 1 so the page can print it:
+In the template's Reports section (Details tab), add each report from Step 1 so the page can print it:
 
 - SPK Invoice - Header Facts
 - SPK Invoice - Period Banner

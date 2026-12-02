@@ -23,7 +23,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | # | Template | Status |
 |---|---|---|
 | 1 | Fixed / Milestone / Recurring | Built: ready for test in Halo |
-| 2 | Resale (incl. Sublease) | Not started |
+| 2 | Resale (incl. Sublease) | Built: no reports needed, ready for test in Halo |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Not started |
 | 5 | T&M Summarized | Not started |

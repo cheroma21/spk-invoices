@@ -3,6 +3,7 @@
 //   {{CSS}}                 -> shared/brand.css
 //   {{PARTIAL:<name>}}      -> shared/partials/<name>.html
 //   {{REMIT_BLOCK}}         -> config.remitBlock, one <div> per line
+//   {{REMIT_ADDRESS}}       -> config.remitAddress (address lines only), one <div> per line
 //   {{REPORT:<slot>}}       -> whatever reportToken(slot) returns
 //                              (build: $REPORT<id>DATA, preview: sample rows)
 const fs = require('fs');
@@ -26,6 +27,7 @@ function assemble(source, config, reportToken) {
   // Partials first, so their own tokens are expanded below.
   html = html.replace(/\{\{PARTIAL:([\w-]+)\}\}/g, (_, n) => read(path.join('shared', 'partials', `${n}.html`)).trim());
   html = html.replace(/\{\{CSS\}\}/g, read('shared/brand.css').trim());
+  html = html.replace(/\{\{REMIT_ADDRESS\}\}/g, (config.remitAddress ?? []).map((l) => `<div>${l}</div>`).join("\n        "));
   html = html.replace(/\{\{REMIT_BLOCK\}\}/g, config.remitBlock.map((l) => `<div>${l}</div>`).join('\n      '));
   html = html.replace(/\{\{REPORT:(\w+)\}\}/g, (_, slot) => {
     if (!config.reports[slot]) throw new Error(`Unknown report slot "${slot}" (add it to config.json)`);

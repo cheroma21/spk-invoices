@@ -53,3 +53,17 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 .totals tr.grand td { font-weight: bold; font-size: 11pt; color: #003830; border-top: 2px solid #81BE41; }
 .rpt-pay { margin-left: auto; }
 .rpt-pay td { padding: 3px 8px; text-align: right; }
+
+/* Resale (NetSuite-style) pieces: three-column address row with a Total Due box, subheader row, thank-you */
+.addr3 td { width: 33%; }
+.due-box { text-align: right; }
+.due-box .lbl { text-align: right; }
+.due-amt { font-size: 16pt; font-weight: bold; color: #003830; margin: 2px 0; }
+.subhead { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.subhead th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.5px; color: #003830;
+              border-bottom: 1px solid #81BE41; padding: 0 8px 2px 0; }
+.subhead td { vertical-align: top; padding: 4px 8px 0 0; width: 20%; }
+.subhead td.note { width: 40%; margin: 0; }
+.foot-wrap { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.foot-wrap > tbody > tr > td, .foot-wrap > tr > td { vertical-align: top; padding: 0; }
+.thanks { padding-top: 6px !important; font-style: italic; color: #003830; }

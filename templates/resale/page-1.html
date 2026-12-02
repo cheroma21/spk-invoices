@@ -1,0 +1,80 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="inv">
+
+  <table class="inv-top">
+    <tr>
+      <td><img class="inv-logo" src="$ORLOGOSRC" alt="Sparkhound"></td>
+      <td class="inv-title">INVOICE</td>
+    </tr>
+  </table>
+
+  <div class="inv-meta">
+    <div><span class="k">Invoice #</span> $INVOICEID</div>
+    <div><span class="k">Date:</span> $INVOICEDATE{MM/dd/yyyy}</div>
+  </div>
+
+  <table class="addr addr3">
+    <tr>
+      <td>
+        <div class="lbl">Remit To</div>
+        {{REMIT_ADDRESS}}
+      </td>
+      <td>
+        <div class="lbl">Bill To</div>
+        <div>$AREA</div>
+        <div>$INVOICEADDRESS1</div>
+        <div>$INVOICEADDRESS2</div>
+        <div>$INVOICEADDRESS3</div>
+        <div>$INVOICEADDRESS4 $INVOICEPOSTCODE</div>
+      </td>
+      <td class="due-box">
+        <div class="lbl">Total Due</div>
+        <div class="due-amt">$INVOICEDUETOTAL</div>
+        <div>Due Date: $DUEDATE{MM/dd/yyyy}</div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="subhead">
+    <tr><th>Due Date</th><th>PO #</th><th>Project</th><th>Memo</th></tr>
+    <tr><td>$DUEDATE{MM/dd/yyyy}</td><td>$CUSTOMERPONUMBER</td><td>$REFERENCE</td><td class="note">$INVOICENOTE</td></tr>
+  </table>
+
+  <table class="lines">
+    <thead>
+      <tr>
+        <th class="num" style="width:10%">Quantity</th>
+        <th style="width:20%">Item</th>
+        <th>Description</th>
+        <th class="num" style="width:16%">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      $INVOICELINES
+    </tbody>
+  </table>
+
+  <table class="foot-wrap">
+    <tr>
+      <td class="thanks">Thank you for the business!</td>
+      <td>
+        <table class="totals">
+          <tr><td>Subtotal</td><td class="num">$INVOICESUBTOTAL</td></tr>
+          <tr><td>Tax Total</td><td class="num">$INVOICETAXTOTAL</td></tr>
+          <tr><td>Paid/Credited</td><td class="num">$INVOICEPAIDANDCREDITTOTAL</td></tr>
+          <tr class="grand"><td>Amount Due</td><td class="num">$INVOICEDUETOTAL</td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</div>
+</body>
+</html>

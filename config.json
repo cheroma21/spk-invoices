@@ -7,22 +7,48 @@
     "Lafayette, LA 70505-3885",
     "225-216-1500"
   ],
+  "remitAddress": [
+    "P.O. Box 53885",
+    "Lafayette, LA 70505-3885"
+  ],
   "footer": {
     "text": "sparkhound.com &nbsp;|&nbsp; 225-216-1500 &nbsp;|&nbsp; accountsreceivable@sparkhound.com",
     "pageLabel": "Page {page} of {total-pages}"
   },
   "reports": {
-    "header_facts": { "file": "reports/spk-invoice-header-facts.sql", "haloName": "SPK Invoice - Header Facts" },
-    "period_banner": { "file": "reports/spk-invoice-period-banner.sql", "haloName": "SPK Invoice - Period Banner" },
-    "project_name": { "file": "reports/spk-invoice-project-name.sql", "haloName": "SPK Invoice - Project Name" },
-    "payments": { "file": "reports/spk-invoice-payments.sql", "haloName": "SPK Invoice - Payments To Date" }
+    "header_facts": {
+      "file": "reports/spk-invoice-header-facts.sql",
+      "haloName": "SPK Invoice - Header Facts"
+    },
+    "period_banner": {
+      "file": "reports/spk-invoice-period-banner.sql",
+      "haloName": "SPK Invoice - Period Banner"
+    },
+    "project_name": {
+      "file": "reports/spk-invoice-project-name.sql",
+      "haloName": "SPK Invoice - Project Name"
+    },
+    "payments": {
+      "file": "reports/spk-invoice-payments.sql",
+      "haloName": "SPK Invoice - Payments To Date"
+    }
   },
   "environments": {
     "sandbox": {
-      "reportIds": { "header_facts": null, "period_banner": null, "project_name": null, "payments": null }
+      "reportIds": {
+        "header_facts": null,
+        "period_banner": null,
+        "project_name": null,
+        "payments": null
+      }
     },
     "production": {
-      "reportIds": { "header_facts": null, "period_banner": null, "project_name": null, "payments": null }
+      "reportIds": {
+        "header_facts": null,
+        "period_banner": null,
+        "project_name": null,
+        "payments": null
+      }
     }
   }
 }

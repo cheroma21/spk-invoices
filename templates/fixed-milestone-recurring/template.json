@@ -19,11 +19,45 @@
     }
   ],
   "detailColumns": [
-    { "sequence": 1, "field": "Start Date", "title": "Date", "align": "left", "verify": "Pick the line's start/milestone date field in Halo's column dropdown; the stock templates only show Description/Quantity/Unit Price/Tax/Price." },
-    { "sequence": 2, "field": "Description", "systemUse": "DESCRIPTION", "title": "Description", "align": "left" },
-    { "sequence": 3, "field": "Price (Sum Net Amount)", "systemUse": "SUM_NETAMOUNT", "title": "Total", "align": "right" }
+    {
+      "sequence": 1,
+      "field": "Start Date",
+      "title": "Date",
+      "align": "left",
+      "verify": "Pick the line's start/milestone date field in Halo's column dropdown; the stock templates only show Description/Quantity/Unit Price/Tax/Price."
+    },
+    {
+      "sequence": 2,
+      "field": "Description",
+      "systemUse": "DESCRIPTION",
+      "title": "Description",
+      "align": "left"
+    },
+    {
+      "sequence": 3,
+      "field": "Price (Sum Net Amount)",
+      "systemUse": "SUM_NETAMOUNT",
+      "title": "Total",
+      "align": "right"
+    }
   ],
-  "reports": ["header_facts", "period_banner", "project_name", "payments"],
+  "reports": [
+    "header_facts",
+    "period_banner",
+    "project_name",
+    "payments"
+  ],
+  "tests": [
+    "Logo, INVOICE title, green rules and footer render; footer shows \"Page 1 of 1\".",
+    "Terms and Project print under Date. Customer PO prints only when the invoice has one.",
+    "Invoice from a recurring invoice: \"<Month> <Year> Services\" banner shows. One-off invoice: no banner.",
+    "Invoice note (Additional Text) prints above the table, keeping line breaks.",
+    "Project name appears as the first (group) row of the table. Line rows alternate shading.",
+    "Date, Description and Total columns line up under their headers (Project cell is blank on line rows).",
+    "Total matches the invoice. Currency shows in US dollars (Halo home currency must be USD).",
+    "After recording a payment: \"Total payments to date\" and \"Balance due\" appear under the total.",
+    "Report tables show values only (no column-name header row). If a header row shows, report back: the CSS needs adjusting to Halo's report markup."
+  ],
   "notes": [
     "Each invoice line's first cell (Project) is left blank on purpose: the project name prints once in the group row above the lines, as on today's invoices.",
     "Columns follow Accounting's spec (Project | Milestone Date | Description | Total). Today's PDFs also show an always-empty Notes column on some invoices; it's been left out."

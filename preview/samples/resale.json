@@ -1,0 +1,48 @@
+{
+  "_comment": "Fictional data: a hardware resale invoice with PO and project reference, partly paid.",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "INVOICEID": "200310",
+    "INVOICEDATE": "10/02/2026",
+    "DUEDATE": "11/01/2026",
+    "CUSTOMERPONUMBER": "PO-55821",
+    "REFERENCE": "Office Refresh 2026",
+    "INVOICENOTE": "Ship to front desk, attn. Facilities",
+    "AREA": "Example Manufacturing Co.",
+    "INVOICEADDRESS1": "100 Sample Road",
+    "INVOICEADDRESS2": "",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, LA",
+    "INVOICEPOSTCODE": "70002",
+    "INVOICESUBTOTAL": "$2,180.00",
+    "INVOICETAXTOTAL": "$218.00",
+    "INVOICEPAIDANDCREDITTOTAL": "$1,000.00",
+    "INVOICEDUETOTAL": "$1,398.00"
+  },
+  "lines": [
+    [
+      "2",
+      "Hardware",
+      "27\" Full HD monitor, black",
+      "$420.00"
+    ],
+    [
+      "2",
+      "Hardware",
+      "DisplayPort to HDMI adapter cable, 6 ft",
+      "$40.00"
+    ],
+    [
+      "1",
+      "Hardware",
+      "Compact workstation, 32 GB RAM",
+      "$1,600.00"
+    ],
+    [
+      "1",
+      "Software",
+      "Annual support plan",
+      "$120.00"
+    ]
+  ]
+}
