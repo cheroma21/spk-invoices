@@ -30,7 +30,7 @@ Delete the stock columns, then add these in order:
 | # | Field | Title | Align | Note |
 |---|---|---|---|---|
 | 1 | Quantity (`QUANTITY`) | Qty | right |  |
-| 2 | Description (Long description) (`DESCRIPTION`) | Description | left |  |
+| 2 | Item Name | Description | left |  |
 | 3 | Price (Exc Tax) (`SUM_PRICE`) | Amount | right |  |
 
 ### Pages
@@ -64,4 +64,4 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.
 - Project prints the invoice's Reference field. Put the project name there when raising resale invoices.
 - No barcode, per the shared design.
-- No Item column: Halo's Item Name repeats the product description. The item group row Halo prints above each group stands in for NetSuite's Item (Hardware, Software).
+- One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).

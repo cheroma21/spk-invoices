@@ -30,8 +30,7 @@
     },
     {
       "sequence": 2,
-      "field": "Description (Long description)",
-      "systemUse": "DESCRIPTION",
+      "field": "Item Name",
       "title": "Description",
       "align": "left"
     },
@@ -59,6 +58,6 @@
     "Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.",
     "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
     "No barcode, per the shared design.",
-    "No Item column: Halo's Item Name repeats the product description. The item group row Halo prints above each group stands in for NetSuite's Item (Hardware, Software)."
+    "One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software)."
   ]
 }
