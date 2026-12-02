@@ -1,0 +1,195 @@
+<html>
+
+<head>
+        <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+	<style type="text/css" media="screen">
+    .logo {
+	background-repeat: no-repeat;
+	background-size: contain;
+	background-position: left;
+    }
+    .container {
+       font-family: 'Poppins';
+    }
+    .invoice-table-title{
+       font-size: 25px;
+       font-family: 'poppins';
+       color: $orColour;
+       margin-top: 0px;
+       margin-bottom: 10px;
+       text-align: center;
+    }
+    .invoice-header-title{
+        background-color:$orColour;
+        color:#ffffff;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        text-align: center;
+        padding:5px
+    }
+    .invoice-header-table{
+        width:100%;
+        font-size:13px;
+        border-collapse:collapse;
+    }
+    .invoice-details-title{
+        text-align:center;
+        font-family: 'poppins';
+    }
+    .styled-table {
+        border-collapse: collapse;
+        font-size: 0.9em;
+        width: 100%;
+        border-radius: 15px;
+       font-family: 'Poppins';
+    }
+    .styled-table td>span{
+        font-size:10px !important;
+        display: inline-flex;
+    }
+    .styled-table thead tr th:first-child{
+        width: 28em;
+        max-width: 28em;
+        word-break: break-word;
+    }
+    .styled-table thead th:first-child{
+        border-top-left-radius: 15px;
+    }
+    .styled-table thead th:last-child{
+        border-top-right-radius: 15px;
+    }
+    .styled-table thead tr {
+        background-color: #0f1b31;
+        color: #ffffff;
+        text-align: left;
+    }
+    .styled-table thead th{
+        font-size: 1.25em;
+    }
+    .styled-table th, .styled-table td {
+        padding: 12px 15px;
+    }
+    .styled-table tbody tr:last-of-type {
+        border-bottom-right-radius: 15px;
+    }
+    .table-container {
+        margin: 25px 5px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: rgba(36,50,66,0.1) 0 5px 5px 0;
+        background-color: white;
+    }
+    .block-container {
+        display: flex;
+    }
+    .block-tile {
+        border:1px solid #fafafa;
+        margin: 20px auto;
+        padding: 10px;
+        border-radius: 15px;
+        background-color: #fafafa;
+        width: 320px;
+    }
+    .block-tile:hover {
+        box-shadow: rgba(36,50,66,0.1) 0 5px 5px 0;
+        border-radius:8px;
+        transition: .45s;
+        z-index: 4;
+    }
+    .subtotal-table-container{
+        border-radius: 15px;
+        margin-left: auto;
+        padding: 10px;
+        width: 20%;
+        background-color: #fafafa;
+    }
+    .subtotal-table{
+        font-size: 0.9em;
+        width: 100%;
+        border-radius: 15px;
+        font-family: 'Poppins';
+        border-collapse: collapse;
+    }
+    .subtotal-table td:first-child{
+        text-align:left;
+    }
+    .subtotal-table td:last-child{
+        text-align:right;
+    }
+     .subtotal-table tr:last-child{
+         border-bottom: 0px;
+         border-top: 1px solid #dddddd;
+         padding-top: 5px;
+     }
+	</style>
+</head>
+
+<body>
+<div class="container">
+         <div class="block-container">
+         <img src="$ORLOGOSRC" style="max-height: 98px;"/>
+         <h1 class="invoice-details-title" style="margin-right: 98px; width: 100%">Invoice for: $area</h1>
+         </div>
+         <div class="block-container">
+                  <div class="block-tile" style="width: 213px; padding:0px; border-radius: 15px">
+                           <div class="invoice-header-title">From</div>
+                           <div style="padding: 10px;line-height: 18px;"><a href="$ORWEBSITE" target="_blank">$ORNAME</a><br> $ORAddress</div>
+                  </div>
+                  <div class="block-tile" style="width: 213px; padding:0px;border-radius: 15px">
+                           <div class="invoice-header-title">Invoice $INVOICEID</div>
+                           <div style="padding:10px;">
+                           <table class="invoice-header-table">
+                                    <tr>
+                                             <td style="border-bottom: 1px solid #dddddd; padding-bottom: 5px;">Invoice Date</td>
+                                             <td style="text-align: right; border-bottom: 1px solid #dddddd; padding-bottom: 5px;">$invoiceDate</td>
+                                    </tr>
+                                    <tr>
+                                             <td style="padding-top:5px;">Due Date</td>
+                                             <td  style="text-align: right; padding-top: 5px;">$dueDate</td>
+                                    </tr>
+                           </table>
+                           </div>
+                  </div>
+                  <div class="block-tile" style="width: 213px; padding:0px;border-radius: 15px">
+                           <div class="invoice-header-title">Bill To</div>
+                           <div style="padding: 10px;line-height: 18px;"><strong>$area</strong><br>$invoiceAddress1<BR>$INVOICEADDRESS2<BR>$INVOICEPOSTCODE</div>
+                  </div>
+         </div>
+         <div class="table-container">
+	         <table class="styled-table">
+                           <thead>$DETAILSTABLEHEADER</thead>
+                           $INVOICELINES
+                 </table>
+         </div>
+        <div style="display: flex;flex-direction:row">
+   <div class="block-container">
+                  <div class="block-tile" style="display: flex; flex-direction: column;align-items: baseline; justify-content: flex-end; margin:0px;">
+                           <div>
+                                   <strong>Payment Details</strong>
+                           </div>
+                          <div class="signature-details">
+                                   Bank Name: $orBankDetails1 <br> Sort code: $orBankDetails2 <br>Account Number: $orBankDetails3
+                          </div>
+                  </div>
+         </div>
+         <div class="subtotal-table-container">
+                  <table class="subtotal-table" style="height:100%">
+                           <tr>
+                                    <td>Total Ex Tax</td>
+                                    <td>$INVOICESUBTOTAL</td>
+                           </tr>
+                           <tr>
+                                    <td>Tax</td>
+                                    <td>$INVOICETAXTOTAL</td>
+                           </tr>
+                           <tr>
+                                    <td style="font-weight:bold;">Total</td>
+                                    <td>$INVOICETOTAL</td>
+                           </tr>
+                  </table>
+         </div>
+</div>
+</div>
+</body>
+
+</html>

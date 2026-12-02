@@ -1,0 +1,108 @@
+<html>
+
+<head>
+	<style type="text/css" media="screen">
+	.logo {
+		background-repeat: no-repeat;
+		background-size: contain;
+		background-position: left;
+	}
+
+	.styled-table {
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    width: 100%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.styled-table thead tr {
+    background-color: $ORCOLOUR;
+    color: #ffffff;
+    text-align: left;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 12px 15px;
+}
+
+	.styled-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+    border-bottom: 2px solid $ORCOLOUR;
+}
+	</style>
+</head>
+
+<body>
+	<div style="margin:20px;font-family:Calibri">
+		<div style="display:inline-block; width:49%;line-height:22px">
+			<div class="logo" style="height:60px;width:300px;background-image:url($ORLOGOSRC)"></div>
+			<div style="margin-top:15px"><b>$ORNAME</b></div>
+			<div>$ORADDRESS</div>
+			<div>$ORWEBSITE</div>
+			<div>$ORPHONE</div>
+		</div>
+		<div style="display:inline-block; width:50%; text-align:right;vertical-align:top">
+			<h1 style="margin-right:20px;margin:20px 0px;color:$ORCOLOUR">Invoice</h1>
+			<div>
+				<table style="padding-right:20px;align:right;margin-left:auto;margin-top:30px">
+					<tr>
+						<td style="text-align:right;padding-right:5px;vertical-align:top"><b>Date:</b></td>
+						<td>$INVOICEDATE</td>
+					</tr>
+					<tr>
+						<td style="text-align:right;padding-right:5px;vertical-align:top"><b>Invoice No:</b></td>
+						<td>$INVOICEID</td>
+					</tr>
+					<tr>
+						<td style="text-align:right;padding-right:5px;vertical-align:top"><b>For:</b></td>
+						<td>$USERNAME</br>$AREA</td>
+					</tr>
+					<tr>
+						<td style="text-align:right;padding-right:5px;vertical-align:top"><b>Tax Number:</b></td>
+						<td>TAXNUMBERHERE</td>
+					</tr>
+					<tr>
+						<td style="text-align:right;padding-right:5px;vertical-align:top"><b>Bank Details:</b></td>
+						<td>BANK DETAILS</br>GO HERE</br>SO YOU CAN</br>BE PAID</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div style="margin-top:30px">
+			<table class="styled-table">
+				$DETAILSTABLE
+			</table>
+			<div style="text-align:right;margin-top:20px">
+				<table style="align:right;margin-left:auto;width:30%;line-height:28px;border-collapse:collapse">
+					<tr>
+						<td style="border-bottom:1px solid;text-align:left;padding-right:5px;vertical-align:top"><b>Sub-total</b></td>
+						<td style="border-bottom:1px solid;text-align:right;">$INVOICESUBTOTAL</td>
+					</tr>
+					<tr>
+						<td style="border-bottom:1px solid;text-align:left;padding-right:5px;vertical-align:top"><b>Tax</b></td>
+						<td style="border-bottom:1px solid;text-align:right;">$INVOICETAXTOTAL</td>
+					</tr>
+					<tr>
+						<td style="text-align:left;padding-right:5px;vertical-align:top"><b>TOTAL</b></td>
+						<td style="text-align:right"><b>$INVOICETOTAL</b></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div style="margin-top:30px"> $INVOICENOTE </div>
+		<div style="font-size:11px;text-align:center;padding:10px;margin-top:30px;color:#555">
+		</div>
+	</div>
+</body>
+
+</html>

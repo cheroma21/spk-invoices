@@ -1,0 +1,54 @@
+<html>
+
+<head>
+	<style type="text/css" media="screen">
+	.logo {
+		background-repeat: no-repeat;
+		background-size: contain;
+		background-position: left;
+	}
+
+	.detail-table {
+		width: 100%;
+		border-collapse: collapse;
+		border-radius: 5px;
+		border: 1px solid $ORCOLOUR;
+	}
+
+	.detail-table thead {
+		background-color: $ORCOLOUR;
+		color: $ORTEXTCOLOUR;
+		text-align: left;
+	}
+
+	.detail-table thead th {
+		padding: 8px;
+		font-weight: bold;
+	}
+
+	.detail-table td {
+		border: 1px solid #ccc;
+		padding: 8px;
+	}
+	</style>
+</head>
+
+<body>
+	<div style="margin:20px;font-family:Calibri">
+<h3>Time Breakdown</h3>
+        <div>Please see below breakdown of the individual time entries that have been included in this invoice. If more detail is required please let us know.</div>
+		<div style="display:inline-block; width:100%;line-height:22px">
+			<table class="styled-table">$REPORT157DATA</table>
+</div>
+	</div>
+
+	<div style="margin:20px;font-family:Calibri">
+<h3>Device Breakdown</h3>
+        <div>Please see below breakdown of the devices along with the number of issues logged against that device this period. If more detail is required please let us know.</div>
+		<div style="display:inline-block; width:100%;line-height:22px">
+			<table class="styled-table">$REPORT158DATA</table>
+</div>
+	</div>
+</body>
+
+</html>
