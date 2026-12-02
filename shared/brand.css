@@ -6,7 +6,8 @@
 body { margin: 0; background: #ffffff; color: #171f27; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; }
 /* Halo pages have no doctype, so renderers may use quirks mode, where tables don't inherit font settings. */
 table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
-.inv { padding: 0 2px; }
+/* Halo applies only a ~10pt page margin to the body but insets its footer ~38pt; pad the body so both line up. */
+.inv { padding: 0 27pt; }
 
 /* Top bar: logo left, INVOICE right, dark green rule below */
 .inv-top { width: 100%; border-collapse: collapse; border-bottom: 2px solid #003830; }
@@ -56,7 +57,7 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 
 /* Resale (NetSuite-style) pieces: three-column address row with a Total Due box, subheader row, thank-you */
 .addr3 td { width: 33%; }
-.due-box { text-align: right; }
+.due-box { text-align: right; padding-right: 0 !important; }
 .due-box .lbl { text-align: right; }
 .due-amt { font-size: 16pt; font-weight: bold; color: #003830; margin: 2px 0; }
 .subhead { width: 100%; border-collapse: collapse; margin-top: 16px; }
@@ -67,3 +68,6 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 .foot-wrap { width: 100%; border-collapse: collapse; margin-top: 10px; }
 .foot-wrap > tbody > tr > td, .foot-wrap > tr > td { vertical-align: top; padding: 0; }
 .thanks { padding-top: 6px !important; font-style: italic; color: #003830; }
+/* Fixed layout makes the header widths stick, instead of the browser squeezing short columns */
+.lines-fixed { table-layout: fixed; }
+.lines-fixed td { word-wrap: break-word; }
