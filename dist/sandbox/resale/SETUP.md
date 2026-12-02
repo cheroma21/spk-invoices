@@ -18,6 +18,8 @@ In **Configuration → Reporting → PDF Templates** (type Invoices), create a t
 | Include Header | No |
 | Include Footer | Yes, HTML |
 | Footer Height | 20 |
+| Override page width (inches) | 8.5 |
+| Override page height (inches) | 11 |
 
 Footer HTML: paste `footer.html`. Remove any stock plain-text footer (`{page} of {total-pages}`); the HTML footer already includes the page count.
 

@@ -8,7 +8,9 @@
     "Margin": 10,
     "Include Header": "No",
     "Include Footer": "Yes, HTML",
-    "Footer Height": 20
+    "Footer Height": 20,
+    "Override page width (inches)": 8.5,
+    "Override page height (inches)": 11
   },
   "pages": [
     {
@@ -19,10 +21,35 @@
     }
   ],
   "detailColumns": [
-    { "sequence": 1, "field": "Quantity", "systemUse": "QUANTITY", "title": "Quantity", "align": "right" },
-    { "sequence": 2, "field": "Item name", "title": "Item", "align": "left", "verify": "Pick the line's item name (e.g. Hardware, Software). If Halo only offers one description field, use it here and see the note on Description." },
-    { "sequence": 3, "field": "Description", "systemUse": "DESCRIPTION", "title": "Description", "align": "left" },
-    { "sequence": 4, "field": "Price (Sum, excl. tax)", "systemUse": "SUM_PRICE", "title": "Amount", "align": "right", "verify": "Use the line total before tax (tax prints separately in Tax Total). If only Sum Net Amount is offered, use that." }
+    {
+      "sequence": 1,
+      "field": "Quantity",
+      "systemUse": "QUANTITY",
+      "title": "Quantity",
+      "align": "right"
+    },
+    {
+      "sequence": 2,
+      "field": "Item name",
+      "title": "Item",
+      "align": "left",
+      "verify": "Pick the line's item name (e.g. Hardware, Software). If Halo only offers one description field, use it here and see the note on Description."
+    },
+    {
+      "sequence": 3,
+      "field": "Description",
+      "systemUse": "DESCRIPTION",
+      "title": "Description",
+      "align": "left"
+    },
+    {
+      "sequence": 4,
+      "field": "Price (Sum, excl. tax)",
+      "systemUse": "SUM_PRICE",
+      "title": "Amount",
+      "align": "right",
+      "verify": "Use the line total before tax (tax prints separately in Tax Total). If only Sum Net Amount is offered, use that."
+    }
   ],
   "reports": [],
   "tests": [
