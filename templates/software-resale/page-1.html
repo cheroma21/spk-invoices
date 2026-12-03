@@ -101,6 +101,11 @@
     cells[2].innerHTML = pad(m[1]);
     cells[3].innerHTML = pad(m[2]);
   }
+  /* Halo prints credits as "$-308.00"; show them as "-$308.00". */
+  var all = document.getElementsByTagName('td');
+  for (var j = 0; j < all.length; j++) {
+    all[j].innerHTML = all[j].innerHTML.replace(/\$\s*-\s*(\d)/g, '-$$$1');
+  }
 })();
 </script>
 </body>
