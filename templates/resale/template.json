@@ -16,8 +16,8 @@
     {
       "name": "Invoice",
       "source": "page-1.html",
-      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
-      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
+      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td class=\"num\">$PRICE</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td class=\"num\">$PRICE</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
     }
   ],
   "detailColumns": [
@@ -41,19 +41,20 @@
     "Logo, INVOICE title, green rules and footer render; footer shows \"Page 1 of 1\".",
     "Remit To, Bill To and the Total Due box (amount + due date) sit side by side.",
     "Subheader row shows Due Date, PO #, Project (invoice Reference) and Memo (invoice note). Blank ones just print empty.",
-    "Qty, Description and Amount line up under their headers; rows alternate shading.",
+    "Qty, Description, Unit Price and Amount line up under their headers; rows alternate shading.",
     "Subtotal + Tax Total = invoice total; Paid/Credited and Amount Due are correct after recording a payment.",
     "\"Thank you for the business!\" prints left of the totals.",
     "Currency shows in US dollars (Halo home currency must be USD).",
-    "Halo's item group row (e.g. \"Pax 8 Items\") prints above its lines as the category heading."
+    "Halo's item group row (e.g. \"Pax 8 Items\") prints above its lines as the category heading.",
+    "Unit Price is the price per item before tax, formatted like Amount (e.g. $210.00), and Qty x Unit Price = Amount."
   ],
   "notes": [
     "No Report Center reports needed.",
     "Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.",
     "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
     "No barcode, per the shared design.",
-    "Only Qty and Item Name are Halo detail columns; Amount comes from $SUM_PRICE in the row HTML (as on Software Resale). Halo's item group row stands in for NetSuite's Item (Hardware, Software).",
-    "A small script shows credits as -$308.00 instead of Halo's $-308.00."
+    "A small script shows credits as -$308.00 instead of Halo's $-308.00.",
+    "Only Qty and Item Name are Halo detail columns; Unit Price ($PRICE) and Amount ($SUM_PRICE) come from the row HTML. Halo's item group row stands in for NetSuite's Item (Hardware, Software)."
   ],
   "description": "Hardware resale and sublease invoices. Source: github cheroma21/spk-invoices, templates/resale."
 }

@@ -23,35 +23,42 @@
     [
       "",
       "Hardware",
+      "",
       ""
     ],
     [
       "2",
       "27\" Full HD monitor, black",
+      "$210.00",
       "$420.00"
     ],
     [
       "1",
       "Compact workstation, 32 GB RAM, three-year onsite support",
+      "$1,600.00",
       "$1,600.00"
     ],
     [
       "",
       "Software",
+      "",
       ""
     ],
     [
       "1",
       "Annual support plan",
+      "$120.00",
       "$120.00"
     ],
     [
       "1",
       "Return credit: monitor stand",
+      "$-40.00",
       "$-40.00"
     ]
   ],
   "lineVars": [
+    "PRICE",
     "SUM_PRICE"
   ]
 }
