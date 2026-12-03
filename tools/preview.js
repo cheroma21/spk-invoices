@@ -32,7 +32,12 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 
   const lines = sample.lines.map((cells, i) => {
     const tds = def.detailColumns.map((c, j) => `<td style="text-align:${c.align}">${esc(cells[j])}</td>`).join('');
-    return (i % 2 === 0 ? page.subhtml : page.subhtml2).replace('$DETAILSLINE', tds);
+    let row = (i % 2 === 0 ? page.subhtml : page.subhtml2).replace('$DETAILSLINE', tds);
+    // Cells beyond the detail columns fill per-line variables used directly in the row HTML (sample.lineVars).
+    (sample.lineVars ?? []).forEach((v, k) => {
+      row = row.replace(new RegExp('\\$' + v + '(\\{[^}]*\\})?', 'g'), () => esc(cells[def.detailColumns.length + k]));
+    });
+    return row;
   }).join('\n');
   html = html.replace('$INVOICELINES', lines);
 

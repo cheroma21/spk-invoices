@@ -31,9 +31,6 @@ Delete the stock columns, then add these in order:
 |---|---|---|---|---|
 | 1 | Quantity (`QUANTITY`) | Qty | right |  |
 | 2 | Item Name | Description | left |  |
-| 3 | Custom column: $PERIODSTARTDATE{MM/dd/yyyy} | Start | left | If the custom column doesn't accept the {MM/dd/yyyy} format, use $PERIODSTARTDATE alone. |
-| 4 | Custom column: $PERIODENDDATE{MM/dd/yyyy} | End | left | If the custom column doesn't accept the {MM/dd/yyyy} format, use $PERIODENDDATE alone. |
-| 5 | Price (Exc Tax) (`SUM_PRICE`) | Amount | right |  |
 
 ### Pages
 
@@ -60,6 +57,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - [ ] "Thank you for the business!" prints left of the totals.
 - [ ] Currency shows in US dollars (Halo home currency must be USD).
 - [ ] Halo's item group row (e.g. "Pax 8 Items") prints above its lines as the category heading.
+- [ ] Amount shows with a $ and commas. If it prints as a bare number (e.g. 105.6), report back.
 
 ## Notes
 
@@ -68,5 +66,5 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - Project prints the invoice's Reference field. Put the project name there when raising resale invoices.
 - No barcode, per the shared design.
 - One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).
-- Detail column count must match the 5 header cells (Qty, Description, Start, End, Amount) or the columns shift.
-- Start / End use the line's billing period, which Halo sets when it generates the invoice from a recurring invoice (including pro-rata lines). Invoice lines can't be given dates by hand in the invoice editor, so test with a generated invoice.
+- Only Qty and Item Name are Halo detail columns. Start, End and Amount are printed by the row HTML (Sub HTML) from line variables, because Halo's custom columns don't fill in variables. Don't add more detail columns or the cells shift.
+- Start / End are the line's billing period, which Halo sets when it generates the invoice from a recurring invoice (including pro-rata lines).

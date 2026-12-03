@@ -41,5 +41,10 @@
       "12/31/2026",
       "$95.20"
     ]
+  ],
+  "lineVars": [
+    "PERIODSTARTDATE",
+    "PERIODENDDATE",
+    "SUM_PRICE"
   ]
 }

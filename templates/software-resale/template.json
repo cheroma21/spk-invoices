@@ -16,8 +16,8 @@
     {
       "name": "Invoice",
       "source": "page-1.html",
-      "subhtml": "<tr>\n\t$DETAILSLINE\n</tr>",
-      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n</tr>"
+      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td>$PERIODSTARTDATE{MM/dd/yyyy}</td>\n\t<td>$PERIODENDDATE{MM/dd/yyyy}</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td>$PERIODSTARTDATE{MM/dd/yyyy}</td>\n\t<td>$PERIODENDDATE{MM/dd/yyyy}</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
     }
   ],
   "detailColumns": [
@@ -33,27 +33,6 @@
       "field": "Item Name",
       "title": "Description",
       "align": "left"
-    },
-    {
-      "sequence": 3,
-      "field": "Custom column: $PERIODSTARTDATE{MM/dd/yyyy}",
-      "title": "Start",
-      "align": "left",
-      "verify": "If the custom column doesn't accept the {MM/dd/yyyy} format, use $PERIODSTARTDATE alone."
-    },
-    {
-      "sequence": 4,
-      "field": "Custom column: $PERIODENDDATE{MM/dd/yyyy}",
-      "title": "End",
-      "align": "left",
-      "verify": "If the custom column doesn't accept the {MM/dd/yyyy} format, use $PERIODENDDATE alone."
-    },
-    {
-      "sequence": 5,
-      "field": "Price (Exc Tax)",
-      "systemUse": "SUM_PRICE",
-      "title": "Amount",
-      "align": "right"
     }
   ],
   "reports": [],
@@ -66,7 +45,8 @@
     "Subtotal + Tax Total = invoice total; Paid/Credited and Amount Due are correct after recording a payment.",
     "\"Thank you for the business!\" prints left of the totals.",
     "Currency shows in US dollars (Halo home currency must be USD).",
-    "Halo's item group row (e.g. \"Pax 8 Items\") prints above its lines as the category heading."
+    "Halo's item group row (e.g. \"Pax 8 Items\") prints above its lines as the category heading.",
+    "Amount shows with a $ and commas. If it prints as a bare number (e.g. 105.6), report back."
   ],
   "notes": [
     "No Report Center reports needed.",
@@ -74,7 +54,7 @@
     "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
     "No barcode, per the shared design.",
     "One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).",
-    "Detail column count must match the 5 header cells (Qty, Description, Start, End, Amount) or the columns shift.",
-    "Start / End use the line's billing period, which Halo sets when it generates the invoice from a recurring invoice (including pro-rata lines). Invoice lines can't be given dates by hand in the invoice editor, so test with a generated invoice."
+    "Only Qty and Item Name are Halo detail columns. Start, End and Amount are printed by the row HTML (Sub HTML) from line variables, because Halo's custom columns don't fill in variables. Don't add more detail columns or the cells shift.",
+    "Start / End are the line's billing period, which Halo sets when it generates the invoice from a recurring invoice (including pro-rata lines)."
   ]
 }
