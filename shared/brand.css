@@ -85,3 +85,9 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 /* T&M daily summary: sub-total rows under each Phase / Task, grand total row */
 .lines tr.subtotal td { font-weight: bold; border-bottom: 1px solid #81BE41; }
 .lines tr.grand-line td { color: #003830; border-top: 2px solid #81BE41; }
+
+/* Labelled Invoice Notes box (accounting notes such as OPEX / CAPEX) */
+.notes-box { margin-top: 14px; }
+.notes-box .lbl { font-weight: bold; color: #003830; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.5px;
+                  border-bottom: 1px solid #81BE41; padding-bottom: 2px; margin-bottom: 4px; }
+.notes-box .note { margin-top: 0; }

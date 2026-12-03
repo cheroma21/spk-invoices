@@ -45,7 +45,8 @@
     "Page 2 Sub-total and page 1 Total Hours / Total match the invoice total.",
     "Phase shows the project (parent ticket) name and Task the task name. If either is blank, or a row says \"No date\", report back: Halo didn't fill that line variable.",
     "With no tax: only Total shows. After a part payment: Payments to date and Balance Due appear.",
-    "Footer shows Page 1 of 2 / Page 2 of 2."
+    "Footer shows Page 1 of 2 / Page 2 of 2.",
+    "Invoice Notes: put text such as OPEX in the invoice's Notes field; it prints under a labelled INVOICE NOTES heading below To / From. With Notes empty, the heading disappears."
   ],
   "notes": [
     "Sandbox test (invoice 15): the script runs, $PAGEBREAK works, Task and Hours come through. $ACTIONWHEN, $PARENT_SYMPTOM and $SYMPTOM are NOT filled in the row HTML, so the date and Phase must come from the labour line text.",

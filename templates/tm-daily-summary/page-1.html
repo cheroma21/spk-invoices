@@ -28,7 +28,11 @@
 
   {{PARTIAL:to-from}}
 
-  <div class="note">$INVOICENOTE</div>
+  <!-- Invoice Notes: the invoice's Notes field (e.g. OPEX / CAPEX). Hidden by the script when empty. -->
+  <div class="notes-box" id="spk-notes">
+    <div class="lbl">Invoice Notes</div>
+    <div class="note" id="spk-note">$INVOICENOTE</div>
+  </div>
 
   <!-- Project name sources, read by the script: agreement reference, else the invoice Reference. -->
   <div id="spk-contractref" style="display:none">$CONTRACTREF</div>
@@ -147,6 +151,7 @@
   if (project) { el('spk-project').innerHTML = esc(project); show('row-project', true); }
   if (!ref || ref === project) show('row-ref', false);
   if (!text(el('spk-po'))) show('row-po', false);
+  if (!text(el('spk-note'))) show('spk-notes', false);
 
   if (lines.length) {
     /* Group by Phase / Task, then by day. */

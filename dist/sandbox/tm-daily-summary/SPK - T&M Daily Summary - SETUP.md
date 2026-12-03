@@ -59,6 +59,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - [ ] Phase shows the project (parent ticket) name and Task the task name. If either is blank, or a row says "No date", report back: Halo didn't fill that line variable.
 - [ ] With no tax: only Total shows. After a part payment: Payments to date and Balance Due appear.
 - [ ] Footer shows Page 1 of 2 / Page 2 of 2.
+- [ ] Invoice Notes: put text such as OPEX in the invoice's Notes field; it prints under a labelled INVOICE NOTES heading below To / From. With Notes empty, the heading disappears.
 
 ## Notes
 
