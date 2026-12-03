@@ -13,7 +13,8 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | `config.json` | Remit-to block, footer text, and each shared report's Halo id per environment (sandbox / production) |
 | `reports/*.sql` | Shared Report Center reports that fill gaps in Halo's variables (terms, project, period banner, conditional PO and payments) |
 | `templates/<name>/` | Template source: `page-N.html` plus `template.json` (Halo settings, detail columns, row HTML) |
-| `dist/<env>/` | **Paste-ready output** per Halo environment: `reports/*.sql` plus one folder per template with `SETUP.md` step-by-step. Generated, don't edit |
+| `dist/<env>/` | **Paste-ready output** per Halo environment: `reports/*.sql` plus one folder per template with `halo-import.json` (for Halo's **Import from JSON**) and `SETUP.md` step-by-step. Generated, don't edit |
+| `halo-exports/<env>/` | Halo's own **Export to JSON** of templates as they work in that environment (reference snapshots) |
 | `preview/samples/` | Fictional data for previews |
 | `halo-base/` | Unmodified stock Halo templates we started from |
 | `docs/halo-variables.md` | Halo's invoice variable list |

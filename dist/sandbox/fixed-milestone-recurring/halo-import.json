@@ -1,0 +1,49 @@
+{
+  "id": null,
+  "name": "SPK - Fixed / Milestone / Recurring",
+  "type": 54,
+  "description": "Fixed fee, milestone and recurring project invoices. Source: github cheroma21/spk-invoices, templates/fixed-milestone-recurring.",
+  "orientation": 0,
+  "margin": 10,
+  "includeheader": false,
+  "headerishtml": false,
+  "headerheight": 0,
+  "includefooter": true,
+  "footerc": "",
+  "footerishtml": true,
+  "footerheight": 20,
+  "footerhtml": "<table style=\"width:100%; border-collapse:collapse; font-family:Arial, Helvetica, sans-serif; font-size:8pt; color:#003830;\">\n  <tr>\n    <td style=\"border-top:1px solid #003830; padding-top:4px; text-align:left;\">sparkhound.com &nbsp;|&nbsp; 225-216-1500 &nbsp;|&nbsp; accountsreceivable@sparkhound.com</td>\n    <td style=\"border-top:1px solid #003830; padding-top:4px; text-align:right; white-space:nowrap;\">Page {page} of {total-pages}</td>\n  </tr>\n  <tr><td colspan=\"2\" style=\"height:28pt;\"></td></tr>\n</table>",
+  "colour": "",
+  "colour_type": 0,
+  "detailcolumns": [
+    {
+      "sequence": 1,
+      "sytemuse": "DESCRIPTION",
+      "title": "Description",
+      "textalign": "left"
+    },
+    {
+      "sequence": 2,
+      "sytemuse": "SUM_NETAMOUNT",
+      "title": "Total",
+      "textalign": "right"
+    }
+  ],
+  "pages": [
+    {
+      "sequence": 1,
+      "name": "Invoice",
+      "mainhtml": "<html>\n<head>\n<meta charset=\"utf-8\">\n<style type=\"text/css\">\n/* Sparkhound invoice styles: shared by every SPK invoice template.\n   Brand: Dark Green #003830, Sparkhound Green #81BE41 (accent only), Off White #F6F6F6, Black #171f27.\n   Arial is the brand's approved fallback for Interstate (not available to Halo's PDF renderer).\n   Layout uses tables rather than flexbox, which PDF renderers handle more reliably. */\n\nbody { margin: 0; background: #ffffff; color: #171f27; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; }\n/* Halo pages have no doctype, so renderers may use quirks mode, where tables don't inherit font settings. */\ntable, th, td { font-family: inherit; font-size: inherit; color: inherit; }\n/* Halo applies only a ~10pt page margin to the body but insets its footer ~38pt; pad the body so both line up. */\n.inv { padding: 26pt 27pt 0 27pt; }  /* top: ~0.5in from the page edge with Halo's 10pt margin */\n\n/* Top bar: logo left, INVOICE right, dark green rule below */\n.inv-top { width: 100%; border-collapse: collapse; border-bottom: 2px solid #003830; }\n.inv-top td { vertical-align: bottom; padding: 0 0 8px 0; }\n.inv-logo { max-height: 44px; }\n.inv-title { text-align: right; font-family: \"Arial Black\", Arial, Helvetica, sans-serif; font-weight: 900; font-size: 22pt; color: #003830; letter-spacing: 1px; }\n\n/* Invoice facts: Invoice #, Date, then report rows (Terms, Project, Customer PO) */\n.inv-meta { margin-top: 12px; line-height: 1.5; }\n.inv-meta .k, .rpt-facts td:first-child { font-weight: bold; color: #003830; }\n.rpt-facts td { line-height: 1.5; }\n.rpt-facts td:first-child { padding-right: 4px; }\n\n/* To / From */\n.addr { width: 100%; border-collapse: collapse; margin-top: 14px; }\n.addr td { width: 50%; vertical-align: top; line-height: 1.4; padding-right: 18px; }\n.addr .lbl { font-weight: bold; color: #003830; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.5px;\n             border-bottom: 1px solid #81BE41; padding-bottom: 2px; margin-bottom: 4px; }\n\n/* Report slots: Halo renders a report as table rows with a header row; we only want the values */\n.rpt { border-collapse: collapse; }\n.rpt th { display: none; }\n.rpt td { padding: 0 6px 0 0; }\n\n/* Period banner + Accounting's Additional Text */\n.banner { margin-top: 16px; }\n.banner td { font-weight: bold; font-size: 11pt; color: #003830; }\n.note { margin-top: 6px; white-space: pre-line; }\n\n/* Line items */\n.lines { width: 100%; border-collapse: collapse; margin-top: 12px; }\n.lines thead { display: table-header-group; }\n.lines thead th { background: #003830; color: #ffffff; font-weight: bold; text-align: left; padding: 6px 8px; font-size: 9pt; }\n.lines td { padding: 5px 8px; vertical-align: top; border-bottom: 1px solid #e3e3e3; }\n.lines tr { page-break-inside: avoid; }\n.lines tr.alt td { background: #F6F6F6; }\n.lines tr.group > td { font-weight: bold; color: #003830; border-bottom: 1px solid #81BE41; }\n.lines tr.group .rpt td { padding: 0; font-weight: bold; color: #003830; }\n.num, .lines thead th.num { text-align: right; white-space: nowrap; }\n\n/* Totals */\n.totals { margin-left: auto; border-collapse: collapse; margin-top: 10px; }\n.totals td { padding: 4px 8px; text-align: right; }\n.totals tr.grand td { font-weight: bold; font-size: 11pt; color: #003830; border-top: 2px solid #81BE41; }\n.rpt-pay { margin-left: auto; }\n.rpt-pay td { padding: 3px 8px; text-align: right; }\n\n/* Resale (NetSuite-style) pieces: three-column address row with a Total Due box, subheader row, thank-you */\n.addr3 td { width: 33%; }\n.due-box { text-align: right; padding-right: 0 !important; }\n.due-box .lbl { text-align: right; }\n.due-amt { font-size: 16pt; font-weight: bold; color: #003830; margin: 2px 0; }\n.subhead { width: 100%; border-collapse: collapse; margin-top: 16px; }\n.subhead th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.5px; color: #003830;\n              border-bottom: 1px solid #81BE41; padding: 0 8px 2px 0; }\n.subhead td { vertical-align: top; padding: 4px 8px 0 0; width: 20%; }\n.subhead td.note { width: 40%; margin: 0; }\n.foot-wrap { width: 100%; border-collapse: collapse; margin-top: 10px; }\n.foot-wrap > tbody > tr > td, .foot-wrap > tr > td { vertical-align: top; padding: 0; }\n.thanks { padding-top: 6px !important; font-style: italic; color: #003830; }\n/* Fixed layout makes the header widths stick, instead of the browser squeezing short columns */\n.lines-fixed { table-layout: fixed; }\n.lines-fixed td { word-wrap: break-word; }\n</style>\n</head>\n<body>\n<div class=\"inv\">\n\n  <table class=\"inv-top\">\n    <tr>\n      <td><img class=\"inv-logo\" src=\"$ORLOGOSRC\" alt=\"Sparkhound\"></td>\n      <td class=\"inv-title\">INVOICE</td>\n    </tr>\n  </table>\n\n  <div class=\"inv-meta\">\n    <div><span class=\"k\">Invoice #</span> $INVOICEID</div>\n    <div><span class=\"k\">Date:</span> $INVOICEDATE{MM/dd/yyyy}</div>\n    <table class=\"rpt rpt-facts\">$REPORT_HEADER_FACTS_ID_DATA</table>\n  </div>\n\n  <table class=\"addr\">\n  <tr>\n    <td>\n      <div class=\"lbl\">To</div>\n      <div>$AREA</div>\n      <div>$INVOICEADDRESS1</div>\n      <div>$INVOICEADDRESS2</div>\n      <div>$INVOICEADDRESS3</div>\n      <div>$INVOICEADDRESS4 $INVOICEPOSTCODE</div>\n    </td>\n    <td>\n      <div class=\"lbl\">From</div>\n      <div>Sparkhound</div>\n      <div>Remit to:</div>\n      <div>P.O. Box 53885</div>\n      <div>Lafayette, LA 70505-3885</div>\n      <div>225-216-1500</div>\n    </td>\n  </tr>\n</table>\n\n  <table class=\"rpt banner\">$REPORT_PERIOD_BANNER_ID_DATA</table>\n  <div class=\"note\">$INVOICENOTE</div>\n\n  <table class=\"lines\">\n    <thead>\n      <tr>\n        <th style=\"width:28%\">Project</th>\n        <th style=\"width:12%\">Date</th>\n        <th>Description</th>\n        <th class=\"num\" style=\"width:16%\">Total</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr class=\"group\"><td colspan=\"4\"><table class=\"rpt\">$REPORT_PROJECT_NAME_ID_DATA</table></td></tr>\n      $INVOICELINES\n    </tbody>\n  </table>\n\n  <table class=\"totals\">\n    <tr class=\"grand\"><td>Total</td><td class=\"num\">$INVOICETOTAL</td></tr>\n  </table>\n  <table class=\"rpt rpt-pay\">$REPORT_PAYMENTS_ID_DATA</table>\n\n</div>\n</body>\n</html>\n",
+      "subhtml": "<tr>\n\t<td></td>$DETAILSLINE\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t<td></td>$DETAILSLINE\n</tr>",
+      "subhtml3": "",
+      "istitlepage": false,
+      "backgroundimageurl": ""
+    }
+  ],
+  "reports": [],
+  "pagewidthinches": 8.5,
+  "pageheightinches": 11,
+  "pdf_media_type": 1,
+  "invoicexmltemplate": -1
+}

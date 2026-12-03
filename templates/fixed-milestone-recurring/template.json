@@ -8,7 +8,7 @@
     "Margin": 10,
     "Include Header": "No",
     "Include Footer": "Yes, HTML",
-    "Footer Height": 50,
+    "Footer Height": 20,
     "Override page width (inches)": 8.5,
     "Override page height (inches)": 11
   },
@@ -63,5 +63,6 @@
   "notes": [
     "Each invoice line's first cell (Project) is left blank on purpose: the project name prints once in the group row above the lines, as on today's invoices.",
     "Columns follow Accounting's spec (Project | Milestone Date | Description | Total). Today's PDFs also show an always-empty Notes column on some invoices; it's been left out."
-  ]
+  ],
+  "description": "Fixed fee, milestone and recurring project invoices. Source: github cheroma21/spk-invoices, templates/fixed-milestone-recurring."
 }

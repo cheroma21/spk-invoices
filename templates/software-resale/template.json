@@ -8,7 +8,7 @@
     "Margin": 10,
     "Include Header": "No",
     "Include Footer": "Yes, HTML",
-    "Footer Height": 50,
+    "Footer Height": 20,
     "Override page width (inches)": 8.5,
     "Override page height (inches)": 11
   },
@@ -32,7 +32,8 @@
       "sequence": 2,
       "field": "Item Name",
       "title": "Description",
-      "align": "left"
+      "align": "left",
+      "systemUse": "NAME"
     }
   ],
   "reports": [],
@@ -57,5 +58,6 @@
     "Only Qty and Item Name are Halo detail columns. Amount comes from $SUM_PRICE in the row HTML. Don't add more detail columns or the cells shift.",
     "Start / End: Halo doesn't fill line Start/End dates on generated recurring invoices; it appends the period to the description as {M/d/yyyy - M/d/yyyy}. A small script at the end of the page moves those dates into the Start / End cells. If Halo's PDF renderer doesn't run scripts, the period simply stays in the description.",
     "The {start - end} text comes from the recurring line description template {$periodStartDate - $periodEndDate} (set on Pax8-synced recurring lines). If that description format changes, the script no longer finds the dates and they stay in the description."
-  ]
+  ],
+  "description": "Software / licence resale invoices with per-line licence Start / End. Source: github cheroma21/spk-invoices, templates/software-resale."
 }
