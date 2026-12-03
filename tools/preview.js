@@ -44,7 +44,8 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
   const unknown = new Set();
   html = html.replace(/\$([A-Za-z_][A-Za-z0-9_]*)(\{[^}]*\})?/g, (m, v) => {
     const key = v.toUpperCase();
-    if (key in sample.variables) return esc(sample.variables[key]);
+    // $PAGEBREAK is HTML that Halo inserts; every other sample value is plain text.
+    if (key in sample.variables) return key === 'PAGEBREAK' ? sample.variables[key] : esc(sample.variables[key]);
     unknown.add(key);
     return m;
   });

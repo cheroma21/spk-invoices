@@ -1,0 +1,73 @@
+{
+  "_comment": "Fictional data: two agents' time over three days on one project task.",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "PAGEBREAK": "<div style=\"page-break-after:always\"></div>",
+    "INVOICEID": "200610",
+    "INVOICEDATE": "12/04/2026",
+    "DUEDATE": "01/03/2027",
+    "CUSTOMERPONUMBER": "PO-7781",
+    "REFERENCE": "",
+    "CONTRACTREF": "$CONTRACTREF",
+    "INVOICENOTE": "Consulting services for the week ending 12/04/2026.",
+    "AREA": "Example Energy Services",
+    "INVOICEADDRESS1": "400 Sample Drive",
+    "INVOICEADDRESS2": "Suite 700",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, TX",
+    "INVOICEPOSTCODE": "77001",
+    "INVOICESUBTOTAL": "$6,650.00",
+    "INVOICETAXTOTAL": "$0.00",
+    "INVOICETOTAL": "$6,650.00",
+    "INVOICEPAIDANDCREDITTOTAL": "$0.00",
+    "INVOICEDUETOTAL": "$6,650.00"
+  },
+  "lines": [
+    [
+      "Professional Services - MD/Partner",
+      "8.00",
+      "12/01/2026",
+      "Example Data Modernization",
+      "Professional Services",
+      "$1,600.00"
+    ],
+    [
+      "Professional Services - Senior Consultant",
+      "9.00",
+      "12/01/2026",
+      "Example Data Modernization",
+      "Professional Services",
+      "$1,350.00"
+    ],
+    [
+      "Professional Services - MD/Partner",
+      "6.50",
+      "12/02/2026",
+      "Example Data Modernization",
+      "Professional Services",
+      "$1,300.00"
+    ],
+    [
+      "Professional Services - Senior Consultant",
+      "8.00",
+      "12/02/2026",
+      "Example Data Modernization",
+      "Professional Services",
+      "$1,200.00"
+    ],
+    [
+      "Professional Services - Senior Consultant",
+      "8.00",
+      "12/03/2026",
+      "Example Data Modernization",
+      "Professional Services",
+      "$1,200.00"
+    ]
+  ],
+  "lineVars": [
+    "ACTIONWHEN",
+    "PARENT_SYMPTOM",
+    "SYMPTOM",
+    "SUM_PRICE"
+  ]
+}

@@ -1,0 +1,186 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="inv">
+
+  <table class="inv-top">
+    <tr>
+      <td><img class="inv-logo" src="$ORLOGOSRC" alt="Sparkhound"></td>
+      <td class="inv-title">INVOICE</td>
+    </tr>
+  </table>
+
+  <!-- Rows with an id are shown or hidden by the script at the end of the page. -->
+  <table class="facts">
+    <tr><td class="k">Invoice #</td><td>$INVOICEID</td></tr>
+    <tr><td class="k">Date:</td><td id="spk-invdate">$INVOICEDATE{MM/dd/yyyy}</td></tr>
+    <tr id="row-terms" style="display:none"><td class="k">Terms:</td><td id="spk-terms"></td></tr>
+    <tr><td class="k">Due Date:</td><td id="spk-duedate">$DUEDATE{MM/dd/yyyy}</td></tr>
+    <tr id="row-project" style="display:none"><td class="k">Project:</td><td id="spk-project"></td></tr>
+    <tr id="row-ref"><td class="k">Reference:</td><td id="spk-ref">$REFERENCE</td></tr>
+    <tr id="row-po"><td class="k">Customer PO:</td><td id="spk-po">$CUSTOMERPONUMBER</td></tr>
+  </table>
+
+  {{PARTIAL:to-from}}
+
+  <div class="note">$INVOICENOTE</div>
+
+  <!-- Project name sources, read by the script: agreement reference, else the invoice Reference. -->
+  <div id="spk-contractref" style="display:none">$CONTRACTREF</div>
+
+  <!-- Page 1: one row per Phase / Task. Filled by the script from the time lines on page 2. -->
+  <div id="spk-summary-wrap" style="display:none">
+    <div class="banner-txt">Summary</div>
+    <table class="lines lines-fixed" id="spk-summary">
+      <thead>
+        <tr>
+          <th style="width:34%">Phase</th>
+          <th>Task</th>
+          <th class="num" style="width:12%">Hours</th>
+          <th class="num" style="width:17%">Amount</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <table class="totals">
+    <tr id="row-hours" style="display:none"><td>Total Hours</td><td class="num" id="spk-hours"></td></tr>
+    <tr id="row-subtotal"><td>Subtotal</td><td class="num">$INVOICESUBTOTAL</td></tr>
+    <tr id="row-tax"><td>Tax</td><td class="num" id="spk-tax">$INVOICETAXTOTAL</td></tr>
+    <tr class="grand"><td>Total</td><td class="num">$INVOICETOTAL</td></tr>
+    <tr id="row-paid" style="display:none"><td>Payments to date</td><td class="num" id="spk-paid">$INVOICEPAIDANDCREDITTOTAL</td></tr>
+    <tr id="row-balance" class="balance" style="display:none"><td>Balance Due</td><td class="num">$INVOICEDUETOTAL</td></tr>
+  </table>
+
+  $PAGEBREAK
+
+  <!-- Page 2: hours and amount per day, all agents combined, under Phase / Task headers.
+       Halo prints every time line here; the script replaces them with the daily totals.
+       If scripts don't run, the individual time lines stay as printed. -->
+  <div class="banner-txt" style="padding-top:26pt">Time Detail</div>
+  <table class="lines lines-fixed" id="spk-lines">
+    <thead>
+      <tr>
+        <th style="width:16%">Date</th>
+        <th>Task</th>
+        <th class="num" style="width:12%">Hours</th>
+        <th class="num" style="width:17%">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      $INVOICELINES
+    </tbody>
+  </table>
+
+</div>
+<script type="text/javascript">
+/* Plain ES5 for older PDF renderers. */
+(function () {
+  function el(id) { return document.getElementById(id); }
+  function text(e) { return e ? (e.textContent || e.innerText || '').replace(/^\s+|\s+$/g, '') : ''; }
+  function show(id, on) { var e = el(id); if (e) e.style.display = on ? '' : 'none'; }
+  function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  /* A Halo variable it doesn't know prints literally, starting with a dollar sign followed by capitals. */
+  function known(s) { return s && !/^\$[A-Z_]/.test(s); }
+  function date(s) { var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? new Date(+m[3], m[1] - 1, +m[2]) : null; }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) { return two(d.getMonth() + 1) + '/' + two(d.getDate()) + '/' + d.getFullYear(); }
+  function hours(s) {
+    var m = /^\s*(\d+):(\d{2})\s*$/.exec(s || '');
+    return m ? +m[1] + m[2] / 60 : num(s);
+  }
+  function fmtHours(h) { return h.toFixed(2); }
+  function money(n) {
+    var neg = n < 0, p = Math.abs(n).toFixed(2).split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + p[0] + '.' + p[1];
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* Terms: whole days from invoice date to due date. */
+  var inv = date(text(el('spk-invdate'))), due = date(text(el('spk-duedate')));
+  if (inv && due) {
+    var days = Math.round((due - inv) / 86400000);
+    el('spk-terms').innerHTML = days > 0 ? 'Net ' + days : 'Due on Receipt';
+    show('row-terms', true);
+  }
+
+  /* Read Halo's time lines. Row HTML (Sub HTML) cells, in order:
+     0 date (time entry date), 1 description (Item Name), 2 hours (Quantity), 3 phase (parent ticket summary, hidden),
+     4 task (ticket summary, hidden), 5 amount (line total). Rows with no amount (Halo item group rows) are skipped. */
+  var body = el('spk-lines').getElementsByTagName('tbody')[0];
+  var trs = body.getElementsByTagName('tr'), lines = [], i;
+  for (i = 0; i < trs.length; i++) {
+    var c = trs[i].getElementsByTagName('td');
+    if (c.length < 6 || text(c[5]) === '') continue;
+    var desc = text(c[1]);
+    var d = known(text(c[0])) ? date(text(c[0])) : null;
+    if (!d) d = date(desc);
+    var phase = known(text(c[3])) ? text(c[3]) : '';
+    var task = known(text(c[4])) ? text(c[4]) : '';
+    lines.push({ date: d, phase: phase, task: task, hours: hours(text(c[2])), amount: num(text(c[5])) });
+  }
+
+  /* Project: agreement reference, else the first line's phase (parent ticket), else the invoice Reference. */
+  var cref = text(el('spk-contractref')), ref = text(el('spk-ref'));
+  var project = known(cref) ? cref : (lines.length && lines[0].phase) ? lines[0].phase : ref;
+  if (project) { el('spk-project').innerHTML = esc(project); show('row-project', true); }
+  if (!ref || ref === project) show('row-ref', false);
+  if (!text(el('spk-po'))) show('row-po', false);
+
+  if (lines.length) {
+    /* Group by Phase / Task, then by day. */
+    var groups = [], byKey = {};
+    for (i = 0; i < lines.length; i++) {
+      var L = lines[i], key = L.phase + '\u0001' + L.task, g = byKey[key];
+      if (!g) { g = byKey[key] = { phase: L.phase, task: L.task, days: [], byDay: {}, hours: 0, amount: 0 }; groups.push(g); }
+      var dk = L.date ? fmtDate(L.date) : 'No date', day = g.byDay[dk];
+      if (!day) { day = g.byDay[dk] = { label: dk, sort: L.date ? L.date.getTime() : 9e15, hours: 0, amount: 0 }; g.days.push(day); }
+      day.hours += L.hours; day.amount += L.amount; g.hours += L.hours; g.amount += L.amount;
+    }
+
+    /* Page 2: replace Halo's individual lines with daily totals. */
+    var html = '', sumHtml = '', totH = 0, totA = 0, alt = false;
+    for (i = 0; i < groups.length; i++) {
+      var G = groups[i];
+      G.days.sort(function (a, b) { return a.sort - b.sort; });
+      var head = G.phase && G.task ? esc(G.phase) + ' &nbsp;&ndash;&nbsp; ' + esc(G.task) : esc(G.phase || G.task);
+      if (head) html += '<tr class="group"><td colspan="4" style="text-align:left">' + head + '</td></tr>';
+      for (var k = 0; k < G.days.length; k++) {
+        var D = G.days[k];
+        html += '<tr' + (alt ? ' class="alt"' : '') + '><td>' + D.label + '</td><td>' + esc(G.task) + '</td><td class="num">' + fmtHours(D.hours) + '</td><td class="num">' + money(D.amount) + '</td></tr>';
+        alt = !alt;
+      }
+      html += '<tr class="subtotal"><td></td><td style="text-align:right">Sub-total</td><td class="num">' + fmtHours(G.hours) + '</td><td class="num">' + money(G.amount) + '</td></tr>';
+      sumHtml += '<tr' + (i % 2 ? ' class="alt"' : '') + '><td>' + esc(G.phase) + '</td><td>' + esc(G.task) + '</td><td class="num">' + fmtHours(G.hours) + '</td><td class="num">' + money(G.amount) + '</td></tr>';
+      totH += G.hours; totA += G.amount;
+    }
+    if (groups.length > 1) html += '<tr class="subtotal grand-line"><td></td><td style="text-align:right">Total</td><td class="num">' + fmtHours(totH) + '</td><td class="num">' + money(totA) + '</td></tr>';
+    body.innerHTML = html;
+
+    /* Page 1 summary. */
+    el('spk-summary').getElementsByTagName('tbody')[0].innerHTML = sumHtml;
+    show('spk-summary-wrap', true);
+    el('spk-hours').innerHTML = fmtHours(totH);
+    show('row-hours', true);
+  }
+
+  /* Totals: Subtotal/Tax only when there is tax; payments only once something is paid or credited. */
+  if (num(text(el('spk-tax'))) === 0) { show('row-subtotal', false); show('row-tax', false); }
+  if (num(text(el('spk-paid'))) !== 0) { show('row-paid', true); show('row-balance', true); }
+
+  /* Halo prints credits as "$-308.00"; show them as "-$308.00". */
+  var all = document.getElementsByTagName('td');
+  for (i = 0; i < all.length; i++) {
+    all[i].innerHTML = all[i].innerHTML.replace(/\$\s*-\s*(\d)/g, '-$$$1');
+  }
+})();
+</script>
+</body>
+</html>
