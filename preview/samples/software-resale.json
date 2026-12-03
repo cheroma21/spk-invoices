@@ -1,0 +1,45 @@
+{
+  "_comment": "Fictional data: software licence resale with one full month and one partial month.",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "INVOICEID": "200310",
+    "INVOICEDATE": "10/02/2026",
+    "DUEDATE": "11/01/2026",
+    "CUSTOMERPONUMBER": "PO-55821",
+    "REFERENCE": "Licensing",
+    "INVOICENOTE": "December licensing",
+    "AREA": "Example Manufacturing Co.",
+    "INVOICEADDRESS1": "100 Sample Road",
+    "INVOICEADDRESS2": "",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, LA",
+    "INVOICEPOSTCODE": "70002",
+    "INVOICESUBTOTAL": "$215.20",
+    "INVOICETAXTOTAL": "$0.00",
+    "INVOICEPAIDANDCREDITTOTAL": "$0.00",
+    "INVOICEDUETOTAL": "$215.20"
+  },
+  "lines": [
+    [
+      "",
+      "Licensing",
+      "",
+      "",
+      ""
+    ],
+    [
+      "20",
+      "Microsoft 365 Business Basic, annual commitment",
+      "12/01/2026",
+      "12/31/2026",
+      "$120.00"
+    ],
+    [
+      "8",
+      "Microsoft 365 Business Standard, annual commitment",
+      "12/15/2026",
+      "12/31/2026",
+      "$95.20"
+    ]
+  ]
+}

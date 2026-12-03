@@ -1,0 +1,79 @@
+{
+  "haloName": "SPK - Software Resale",
+  "usedFor": "Software / license resale (e.g. Pax8, Microsoft NCE), where the customer needs each line's license period to spot partial months.",
+  "base": "Basic Invoice Pdf (Halo template id 6)",
+  "settings": {
+    "Type": "Invoice",
+    "Orientation": "Portrait",
+    "Margin": 10,
+    "Include Header": "No",
+    "Include Footer": "Yes, HTML",
+    "Footer Height": 50,
+    "Override page width (inches)": 8.5,
+    "Override page height (inches)": 11
+  },
+  "pages": [
+    {
+      "name": "Invoice",
+      "source": "page-1.html",
+      "subhtml": "<tr>\n\t$DETAILSLINE\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n</tr>"
+    }
+  ],
+  "detailColumns": [
+    {
+      "sequence": 1,
+      "field": "Quantity",
+      "systemUse": "QUANTITY",
+      "title": "Qty",
+      "align": "right"
+    },
+    {
+      "sequence": 2,
+      "field": "Item Name",
+      "title": "Description",
+      "align": "left"
+    },
+    {
+      "sequence": 3,
+      "field": "Start Date",
+      "title": "Start",
+      "align": "left",
+      "verify": "If the column edit has a date format option, use MM/dd/yyyy."
+    },
+    {
+      "sequence": 4,
+      "field": "End Date",
+      "title": "End",
+      "align": "left",
+      "verify": "If the column edit has a date format option, use MM/dd/yyyy."
+    },
+    {
+      "sequence": 5,
+      "field": "Price (Exc Tax)",
+      "systemUse": "SUM_PRICE",
+      "title": "Amount",
+      "align": "right"
+    }
+  ],
+  "reports": [],
+  "tests": [
+    "Logo, INVOICE title, green rules and footer render; footer shows \"Page 1 of 1\".",
+    "Remit To, Bill To and the Total Due box (amount + due date) sit side by side.",
+    "Subheader row shows Due Date, PO #, Project (invoice Reference) and Memo (invoice note). Blank ones just print empty.",
+    "Qty, Description and Amount line up under their headers; rows alternate shading.",
+    "Start and End show each line's license period (e.g. 12/15/2026 - 12/31/2026 for a partial month). They're blank on lines with no dates, such as hand-typed lines.",
+    "Subtotal + Tax Total = invoice total; Paid/Credited and Amount Due are correct after recording a payment.",
+    "\"Thank you for the business!\" prints left of the totals.",
+    "Currency shows in US dollars (Halo home currency must be USD).",
+    "Halo's item group row (e.g. \"Pax 8 Items\") prints above its lines as the category heading."
+  ],
+  "notes": [
+    "No Report Center reports needed.",
+    "Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.",
+    "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
+    "No barcode, per the shared design.",
+    "One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).",
+    "Detail column count must match the 5 header cells (Qty, Description, Start, End, Amount) or the columns shift."
+  ]
+}
