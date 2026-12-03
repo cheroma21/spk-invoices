@@ -29,9 +29,7 @@
       "align": "left"
     }
   ],
-  "reports": [
-    "agreement_subtype"
-  ],
+  "reports": [],
   "tests": [
     "Logo, INVOICE title, green rule and footer render; footer shows \"Page 1 of 1\".",
     "Facts list: Invoice #, Date, Terms (e.g. Net 30, worked out from Date and Due Date), Due Date, Reference, Customer PO.",
@@ -49,15 +47,15 @@
     "Amounts show in US dollars with $ and commas (Halo home currency must be USD)."
   ],
   "notes": [
-    "One Report Center report: SPK Invoice - Agreement Subtype. Halo has no invoice variable for the agreement subtype. Terms, the banner, hiding empty rows and the payment rows are done by a script at the end of the page.",
-    "Agreement Subtype: the subtype (Halo lookup list 76, e.g. Managed Service Desk, Managed NOC, CSP) of the invoice's agreement, taken from the invoice header's contract, else the first line's contract. It prints once, in the first row of the table, like the Project column on the NetSuite invoices.",
-    "If the subtype row is blank on a generated recurring invoice, the agreement isn't linked to the invoice: link the agreement on the recurring invoice (or its lines) and regenerate.",
-    "If Halo's PDF renderer doesn't run the script: Terms and the banner don't print, payment rows stay hidden, empty PO/Project rows print blank, and the {\u2026} period stays in the line description. Software Resale already proved the script runs in Halo.",
+    "No Report Center reports needed. Terms, the banner, hiding empty rows and the payment rows are done by a script at the end of the page.",
+    "Agreement Subtype prints $CONTRACTSUBTYPE (the invoice's agreement subtype, e.g. Managed Service Desk) once, in the first row of the table, like the Project column on the NetSuite invoices. If the invoice has no agreement, the row is hidden.",
+    "If the subtype row is missing on a generated recurring invoice, the agreement isn't linked to the recurring invoice: link it and regenerate.",
+    "Only Item Name is a Halo detail column. The subtype cell and Amount ($SUM_PRICE) are in the row HTML. Don't add more detail columns or the cells shift.",
+    "If Halo's PDF renderer doesn't run the script: Terms and the banner don't print, payment rows stay hidden, empty PO/Reference rows print blank, and the {\u2026} period stays in the line description. Software Resale already proved the script runs in Halo.",
     "Terms is days from invoice date to due date: 30 days prints Net 30, 0 prints Due on Receipt.",
     "The banner comes from the first full-month period found in the line descriptions, else the first period. With no period text (hand-made invoice), no banner prints.",
     "The period text comes from the recurring line description template {$periodStartDate - $periodEndDate}. Lines without it just print their description.",
-    "Changes from the NetSuite layout: Agreement Subtype replaces the Project column; the always-empty Notes column is gone; the client name prints once in To; Due Date is added; Reference is labelled Reference; Subtotal/Tax only when there's tax; Payments to date and Balance Due only once something is paid.",
-    "Only Item Name is a Halo detail column. The subtype cell and Amount ($SUM_PRICE) are in the row HTML. Don't add more detail columns or the cells shift."
+    "Changes from the NetSuite layout: Agreement Subtype replaces the Project column; the always-empty Notes column is gone; the client name prints once in To; Due Date is added; Reference is labelled Reference; Subtotal/Tax only when there's tax; Payments to date and Balance Due only once something is paid."
   ],
   "description": "Managed services / recurring invoices: Agreement Subtype | Description | Amount, period banner, Terms and conditional payment rows. Source: github cheroma21/spk-invoices, templates/recurring."
 }

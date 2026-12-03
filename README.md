@@ -26,7 +26,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | 1 | Fixed / Milestone / Recurring | Built: ready for test in Halo |
 | 2 | Hardware Resale (incl. Sublease) | **Done: tested in sandbox.** No reports. Qty, Description, Unit Price, Amount |
 | 2a | Software Resale | **Done: tested in sandbox (template id 31).** No reports. License Start / End split out of the line description by script |
-| 1a | Recurring (managed services) | Built: ready for sandbox test. One report (Agreement Subtype). Terms, period banner, hidden empty rows and payment rows by script |
+| 1a | Recurring (managed services) | Built: ready for sandbox test. No reports. Agreement Subtype from `$CONTRACTSUBTYPE`; Terms, period banner, hidden empty rows and payment rows by script |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Not started |
 | 5 | T&M Summarized | Not started |
@@ -50,6 +50,7 @@ Templates are loaded into Halo by hand, sandbox first: follow `dist/sandbox/<tem
 
 - Halo's PDF renderer **runs JavaScript**. Plain ES5 inline scripts at the end of the page can rearrange or hide content.
 - Line variables (e.g. `$SUM_PRICE`, `$STARTDATE`) work in the row HTML (Sub HTML). Custom detail columns print variables as literal text.
+- `$CONTRACTSUBTYPE` prints the invoice's agreement subtype name (e.g. Managed Service Desk). Works in Main HTML, no report needed.
 - `$PERIODSTARTDATE` / `$PERIODENDDATE` are not recognised in invoice PDFs. Generated recurring invoices leave line Start/End dates empty and append the period to the description as `{M/d/yyyy - M/d/yyyy}`.
 - Halo applies its Margin setting to the body only; the footer has its own inset. Page size defaults to A4 unless overridden (8.5 x 11).
 

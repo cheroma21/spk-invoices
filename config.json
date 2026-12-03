@@ -31,10 +31,6 @@
     "payments": {
       "file": "reports/spk-invoice-payments.sql",
       "haloName": "SPK Invoice - Payments To Date"
-    },
-    "agreement_subtype": {
-      "file": "reports/spk-invoice-agreement-subtype.sql",
-      "haloName": "SPK Invoice - Agreement Subtype"
     }
   },
   "environments": {
@@ -43,8 +39,7 @@
         "header_facts": null,
         "period_banner": null,
         "project_name": null,
-        "payments": null,
-        "agreement_subtype": null
+        "payments": null
       }
     },
     "production": {
@@ -52,8 +47,7 @@
         "header_facts": null,
         "period_banner": null,
         "project_name": null,
-        "payments": null,
-        "agreement_subtype": null
+        "payments": null
       }
     }
   }

@@ -18,7 +18,8 @@
     "INVOICETAXTOTAL": "$0.00",
     "INVOICETOTAL": "$12,250.00",
     "INVOICEPAIDANDCREDITTOTAL": "$2,000.00",
-    "INVOICEDUETOTAL": "$10,250.00"
+    "INVOICEDUETOTAL": "$10,250.00",
+    "CONTRACTSUBTYPE": "Managed Service Desk"
   },
   "lines": [
     [
@@ -36,17 +37,5 @@
   ],
   "lineVars": [
     "SUM_PRICE"
-  ],
-  "reports": {
-    "agreement_subtype": {
-      "columns": [
-        "Agreement Subtype"
-      ],
-      "rows": [
-        [
-          "Managed Service Desk"
-        ]
-      ]
-    }
-  }
+  ]
 }

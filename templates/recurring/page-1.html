@@ -39,8 +39,7 @@
       </tr>
     </thead>
     <tbody>
-      <!-- Agreement subtype comes from the report "SPK Invoice - Agreement Subtype". -->
-      <tr class="group" id="row-group"><td><table class="rpt" id="spk-subtype">{{REPORT:agreement_subtype}}</table></td><td></td><td></td></tr>
+      <tr class="group" id="row-group"><td id="spk-subtype">$CONTRACTSUBTYPE</td><td></td><td></td></tr>
       $INVOICELINES
     </tbody>
   </table>
@@ -78,10 +77,8 @@
   /* Hide empty optional facts. */
   if (!text(el('spk-po'))) show('row-po', false);
   if (!text(el('spk-ref'))) show('row-ref', false);
-  /* Subtype row: hide when the report found no agreement (only the hidden header cell prints). */
-  var sub = el('spk-subtype');
-  var subCells = sub ? sub.getElementsByTagName('td') : [];
-  if (!subCells.length || !text(subCells[0])) show('row-group', false);
+  /* Agreement subtype row: hide when the invoice has no agreement. */
+  if (!text(el('spk-subtype'))) show('row-group', false);
 
   /* Billing period: recurring line descriptions end with {M/d/yyyy - M/d/yyyy}
      (set by the recurring line description template). Take it off each line,
