@@ -32,7 +32,7 @@ Delete the stock columns, then add these in order:
 
 | # | Field | Title | Align | Note |
 |---|---|---|---|---|
-| 1 | Quantity (`QUANTITY`) | Qty | right |  |
+| 1 | Quantity (`QUANTITY`) | Qty | center |  |
 | 2 | Item Name (`NAME`) | Description | left |  |
 
 ### Pages
@@ -53,7 +53,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 
 - [ ] Logo, INVOICE title, green rules and footer render; footer shows "Page 1 of 1".
 - [ ] Remit To, Bill To and the Total Due box (amount + due date) sit side by side.
-- [ ] Subheader row shows Due Date, PO #, Project (invoice Reference) and Memo (invoice note). Blank ones just print empty.
+- [ ] Subheader row shows Due Date, PO #, Reference (invoice Reference) and Memo (invoice note). Blank ones just print empty.
 - [ ] Qty, Description and Amount line up under their headers; rows alternate shading.
 - [ ] On an invoice generated from a recurring invoice: Start / End show the period (e.g. 11/01/2026 and 11/30/2026) and the {…} text is gone from the description. Hand-added lines have blank Start / End.
 - [ ] Subtotal + Tax Total = invoice total; Paid/Credited and Amount Due are correct after recording a payment.
@@ -66,7 +66,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 
 - No Report Center reports needed.
 - Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.
-- Project prints the invoice's Reference field. Put the project name there when raising resale invoices.
+- The Reference column prints the invoice's Reference field.
 - No barcode, per the shared design.
 - One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).
 - Only Qty and Item Name are Halo detail columns. Amount comes from $SUM_PRICE in the row HTML. Don't add more detail columns or the cells shift.

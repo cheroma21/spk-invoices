@@ -51,6 +51,8 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 .lines tr.group > td { font-weight: bold; color: #003830; border-bottom: 1px solid #81BE41; }
 .lines tr.group .rpt td { padding: 0; font-weight: bold; color: #003830; }
 .num, .lines thead th.num { text-align: right; white-space: nowrap; }
+/* Quantity columns are centred (header and values) on every template */
+.ctr, .lines thead th.ctr { text-align: center; white-space: nowrap; }
 
 /* Totals */
 .totals { margin-left: auto; border-collapse: collapse; margin-top: 10px; }
@@ -116,14 +118,14 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
   </table>
 
   <table class="subhead">
-    <tr><th>Due Date</th><th>PO #</th><th>Project</th><th>Memo</th></tr>
+    <tr><th>Due Date</th><th>PO #</th><th>Reference</th><th>Memo</th></tr>
     <tr><td>$DUEDATE{MM/dd/yyyy}</td><td>$CUSTOMERPONUMBER</td><td>$REFERENCE</td><td class="note">$INVOICENOTE</td></tr>
   </table>
 
   <table class="lines lines-fixed">
     <thead>
       <tr>
-        <th class="num" style="width:8%">Qty</th>
+        <th class="ctr" style="width:8%">Qty</th>
         <th>Description</th>
         <th class="num" style="width:14%">Unit Price</th>
         <th class="num" style="width:13%">Amount</th>

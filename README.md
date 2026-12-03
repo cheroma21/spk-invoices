@@ -40,6 +40,11 @@ node tools/preview.js <template> [sample] # render preview/out/<sample>.pdf with
 
 Templates are loaded into Halo by hand, sandbox first: follow `dist/sandbox/<template>/SETUP.md`. The first time, create the shared reports in that environment's Report Center, put their ids in `config.json` under that environment, and rebuild so the page HTML references the real `$REPORT<id>DATA`.
 
+## Conventions (all templates)
+
+- Quantity columns are centred, header and values: header `<th class="ctr">Qty</th>`, Halo detail column align `center`.
+- The invoice's Reference field (`$REFERENCE`) is labelled **Reference**, never Project.
+
 ## Halo PDF findings (from sandbox testing)
 
 - Halo's PDF renderer **runs JavaScript**. Plain ES5 inline scripts at the end of the page can rearrange or hide content.
