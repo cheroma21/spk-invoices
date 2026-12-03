@@ -1,6 +1,6 @@
 {
-  "haloName": "SPK - Resale",
-  "usedFor": "Hardware / software resale and Sublease. NetSuite form 153 (INV2... invoice numbers) today.",
+  "haloName": "SPK - Hardware Resale",
+  "usedFor": "Hardware resale and Sublease. NetSuite form 153 (INV2... invoice numbers) today.",
   "base": "Basic Invoice Pdf (Halo template id 6)",
   "settings": {
     "Type": "Invoice",
@@ -16,8 +16,8 @@
     {
       "name": "Invoice",
       "source": "page-1.html",
-      "subhtml": "<tr>\n\t$DETAILSLINE\n</tr>",
-      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n</tr>"
+      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
     }
   ],
   "detailColumns": [
@@ -31,16 +31,9 @@
     {
       "sequence": 2,
       "field": "Item Name",
+      "systemUse": "NAME",
       "title": "Description",
-      "align": "left",
-      "systemUse": "NAME"
-    },
-    {
-      "sequence": 3,
-      "field": "Price (Exc Tax)",
-      "systemUse": "SUM_PRICE",
-      "title": "Amount",
-      "align": "right"
+      "align": "left"
     }
   ],
   "reports": [],
@@ -59,7 +52,8 @@
     "Terms is left off for now: Halo has no payment-terms variable. Due Date covers it until a Terms report is added.",
     "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
     "No barcode, per the shared design.",
-    "One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software)."
+    "Only Qty and Item Name are Halo detail columns; Amount comes from $SUM_PRICE in the row HTML (as on Software Resale). Halo's item group row stands in for NetSuite's Item (Hardware, Software).",
+    "A small script shows credits as -$308.00 instead of Halo's $-308.00."
   ],
   "description": "Hardware resale and sublease invoices. Source: github cheroma21/spk-invoices, templates/resale."
 }

@@ -14,7 +14,7 @@
     "INVOICEADDRESS3": "",
     "INVOICEADDRESS4": "Anytown, LA",
     "INVOICEPOSTCODE": "70002",
-    "INVOICESUBTOTAL": "$2,180.00",
+    "INVOICESUBTOTAL": "$2,100.00",
     "INVOICETAXTOTAL": "$218.00",
     "INVOICEPAIDANDCREDITTOTAL": "$1,000.00",
     "INVOICEDUETOTAL": "$1,398.00"
@@ -41,9 +41,17 @@
       ""
     ],
     [
-      "25",
-      "Microsoft 365 Business Basic, annual commitment, monthly billing",
-      "$115.50"
+      "1",
+      "Annual support plan",
+      "$120.00"
+    ],
+    [
+      "1",
+      "Return credit: monitor stand",
+      "$-40.00"
     ]
+  ],
+  "lineVars": [
+    "SUM_PRICE"
   ]
 }

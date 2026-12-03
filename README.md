@@ -24,7 +24,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | # | Template | Status |
 |---|---|---|
 | 1 | Fixed / Milestone / Recurring | Built: ready for test in Halo |
-| 2 | Resale (incl. Sublease) | Built: no reports needed. Hardware layout (Qty, Description, Amount) |
+| 2 | Hardware Resale (incl. Sublease) | Built: no reports. Qty, Description, Amount. Ready to load via Import from JSON |
 | 2a | Software Resale | **Tested in sandbox (template id 31), working.** No reports. License Start / End split out of the line description by script |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Not started |
