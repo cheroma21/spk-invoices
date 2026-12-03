@@ -27,6 +27,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | 2 | Hardware Resale (incl. Sublease) | **Done: tested in sandbox.** No reports. Qty, Description, Unit Price, Amount |
 | 2a | Software Resale | **Done: tested in sandbox (template id 31).** No reports. License Start / End split out of the line description by script |
 | 1a | Recurring (managed services) | **Done: tested in sandbox.** No reports. Item column from `$CONTRACTSUBTYPE`; Terms, period banner, hidden empty rows and payment rows by script |
+| 1b | Milestone | Built: ready for sandbox test. No reports. Project from `$CONTRACTREF` (falls back to Reference); Terms and payment rows by script |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Not started |
 | 5 | T&M Summarized | Not started |

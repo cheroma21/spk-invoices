@@ -1,0 +1,54 @@
+{
+  "haloName": "SPK - Milestone",
+  "usedFor": "Fixed fee / milestone project invoices (percent-complete or milestone billing from a Halo project agreement).",
+  "base": "Basic Invoice Pdf (Halo template id 6)",
+  "settings": {
+    "Type": "Invoice",
+    "Orientation": "Portrait",
+    "Margin": 10,
+    "Include Header": "No",
+    "Include Footer": "Yes, HTML",
+    "Footer Height": 20,
+    "Override page width (inches)": 8.5,
+    "Override page height (inches)": 11
+  },
+  "pages": [
+    {
+      "name": "Invoice",
+      "source": "page-1.html",
+      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
+    }
+  ],
+  "detailColumns": [
+    {
+      "sequence": 1,
+      "field": "Item Name",
+      "systemUse": "NAME",
+      "title": "Description",
+      "align": "left"
+    }
+  ],
+  "reports": [],
+  "tests": [
+    "Logo, INVOICE title, green rule and footer render; footer shows \"Page 1 of 1\".",
+    "Facts list: Invoice #, Date, Terms (worked out from Date and Due Date), Due Date, Project, Reference, Customer PO.",
+    "Project shows the agreement's name (contract reference). If it shows the invoice Reference instead, Halo didn't fill $CONTRACTREF: report back.",
+    "Reference is hidden when it's empty or the same as Project. Customer PO is hidden when empty.",
+    "To / From side by side; From shows Sparkhound, Remit to, the P.O. Box and phone.",
+    "The invoice note prints under To / From, with line breaks kept.",
+    "The project name prints as a left-aligned header row right under the green table header; milestone lines (e.g. Alpha Testing 100%) follow with their amounts.",
+    "Halo's item group row, if any, prints as a left-aligned sub-header with no icon.",
+    "With no tax: only Total shows. With tax: Subtotal, Tax and Total show. After a part payment: Payments to date and Balance Due appear.",
+    "Credits print as -$100.00, not $-100.00.",
+    "Amounts show in US dollars with $ and commas."
+  ],
+  "notes": [
+    "No Report Center reports needed. Terms, Project, hiding empty rows and the payment rows are done by a script at the end of the page.",
+    "Project comes from $CONTRACTREF (the agreement's reference/name) and falls back to the invoice Reference if that's empty or Halo doesn't recognise the variable.",
+    "Only Item Name is a Halo detail column. Amount ($SUM_PRICE) is in the row HTML. Don't add more detail columns or the cells shift.",
+    "Changes from the NetSuite layout: the project name prints once as the table's header row instead of its own column (more room for milestone descriptions); the always-empty Notes column is gone; the client name prints once in To; Due Date and Reference are added; Subtotal/Tax only when there's tax; Payments to date and Balance Due only once something is paid.",
+    "If Halo's PDF renderer doesn't run the script: Terms and Project don't print, payment rows stay hidden, and empty PO/Reference rows print blank."
+  ],
+  "description": "Fixed fee / milestone project invoices: project header row, Description | Amount, Terms and conditional payment rows. Source: github cheroma21/spk-invoices, templates/milestone."
+}

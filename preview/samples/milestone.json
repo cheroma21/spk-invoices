@@ -1,0 +1,45 @@
+{
+  "_comment": "Fictional data: milestone billing on a fixed-fee project.",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "INVOICEID": "200520",
+    "INVOICEDATE": "12/01/2026",
+    "DUEDATE": "12/31/2026",
+    "CUSTOMERPONUMBER": "",
+    "REFERENCE": "",
+    "CONTRACTREF": "Example Portal Redesign",
+    "INVOICENOTE": "Milestones completed through November 2026.",
+    "AREA": "Example University Foundation",
+    "INVOICEADDRESS1": "300 Sample Boulevard",
+    "INVOICEADDRESS2": "",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, LA",
+    "INVOICEPOSTCODE": "70004",
+    "INVOICESUBTOTAL": "$41,250.00",
+    "INVOICETAXTOTAL": "$0.00",
+    "INVOICETOTAL": "$41,250.00",
+    "INVOICEPAIDANDCREDITTOTAL": "$0.00",
+    "INVOICEDUETOTAL": "$41,250.00"
+  },
+  "lines": [
+    [
+      "Discovery and Requirements 100%",
+      "$12,000.00"
+    ],
+    [
+      "Design Mockups 75%",
+      "$11,250.00"
+    ],
+    [
+      "Front-end Build 50%",
+      "$15,000.00"
+    ],
+    [
+      "User Acceptance Testing 10%",
+      "$3,000.00"
+    ]
+  ],
+  "lineVars": [
+    "SUM_PRICE"
+  ]
+}
