@@ -1,5 +1,5 @@
 {
-  "_comment": "Fictional data: two agents' time over three days on one project task.",
+  "_comment": "Fictional data: two agents' time over three days. Like Halo, the line variables print literally and the date / project / task come from the labour line text.",
   "variables": {
     "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
     "PAGEBREAK": "<div style=\"page-break-after:always\"></div>",
@@ -24,43 +24,43 @@
   },
   "lines": [
     [
-      "Professional Services - MD/Partner",
+      "MD/Partner - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Date: 12/01/2026",
       "8.00",
-      "12/01/2026",
-      "Example Data Modernization",
-      "Professional Services",
+      "$ACTIONWHEN",
+      "$PARENT_SYMPTOM",
+      "$SYMPTOM",
       "$1,600.00"
     ],
     [
-      "Professional Services - Senior Consultant",
+      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 09:00 - Project: Example Data Modernization - Date: 12/01/2026",
       "9.00",
-      "12/01/2026",
-      "Example Data Modernization",
-      "Professional Services",
+      "$ACTIONWHEN",
+      "$PARENT_SYMPTOM",
+      "$SYMPTOM",
       "$1,350.00"
     ],
     [
-      "Professional Services - MD/Partner",
+      "MD/Partner - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 06:30 - Project: Example Data Modernization - Date: 12/02/2026",
       "6.50",
-      "12/02/2026",
-      "Example Data Modernization",
-      "Professional Services",
+      "$ACTIONWHEN",
+      "$PARENT_SYMPTOM",
+      "$SYMPTOM",
       "$1,300.00"
     ],
     [
-      "Professional Services - Senior Consultant",
+      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Date: 12/02/2026",
       "8.00",
-      "12/02/2026",
-      "Example Data Modernization",
-      "Professional Services",
+      "$ACTIONWHEN",
+      "$PARENT_SYMPTOM",
+      "$SYMPTOM",
       "$1,200.00"
     ],
     [
-      "Professional Services - Senior Consultant",
+      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Date: 12/03/2026",
       "8.00",
-      "12/03/2026",
-      "Example Data Modernization",
-      "Professional Services",
+      "$ACTIONWHEN",
+      "$PARENT_SYMPTOM",
+      "$SYMPTOM",
       "$1,200.00"
     ]
   ],

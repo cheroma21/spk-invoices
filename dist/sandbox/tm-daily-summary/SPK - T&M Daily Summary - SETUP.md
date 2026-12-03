@@ -62,10 +62,9 @@ Generate test invoices in the sandbox, print them with this template, and check:
 
 ## Notes
 
-- Not tested in Halo yet. Built without a sandbox test invoice.
+- Sandbox test (invoice 15): the script runs, $PAGEBREAK works, Task and Hours come through. $ACTIONWHEN, $PARENT_SYMPTOM and $SYMPTOM are NOT filled in the row HTML, so the date and Phase must come from the labour line text.
+- Labour line text comes from each Charge Rate's invoice description (Configuration > Billing > Charge Rates). Halo's default is "<rate> - ID: <ticket> - Summary: <task> - Time Taken (HH:MM): <hh:mm>". Append " - Project: " + the parent ticket summary variable + " - Date: " + the action date variable in MM/dd/yyyy. The script reads Summary (Task), Project (Phase), Date and Time Taken from that text.
 - No Report Center reports. The script at the end of the page reads Halo's individual time lines (printed on page 2), groups them by Phase / Task and day, replaces them with the daily totals and fills the page 1 summary.
-- Unverified line variables in the row HTML: $ACTIONWHEN{MM/dd/yyyy} (time entry date), $PARENT_SYMPTOM (project name, used as Phase), $SYMPTOM (task name). If Halo doesn't recognise one it prints literally and the script ignores it: the date falls back to any M/d/yyyy date in the line description, Phase/Task fall back to blank, and Project falls back to $CONTRACTREF or the invoice Reference.
-- Halo's default labour line text (from the Charge Rate description) looks like "MD/Partner - ID: 0000169 - Summary: Professional Services - Time Taken (HH:MM): 08:00" and has no date. The script takes Task from "Summary:" and hours from "Time Taken" when the variables are blank. For the date, either $ACTIONWHEN must work in the row HTML, or the Charge Rate description must include the date (e.g. ' - Date: ' followed by the action date variable in MM/dd/yyyy).
 - Halo's milestone name (e.g. Consulting) has no PDF variable, so Phase uses the project name rather than the milestone.
 - Only Item Name and Quantity are Halo detail columns, in that order. The date, hidden Phase / Task cells and Amount are in the row HTML. Don't add more detail columns or the cells shift.
 - $PAGEBREAK starts page 2. If scripts don't run, page 1 shows no summary and page 2 shows Halo's individual time lines.

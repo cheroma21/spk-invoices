@@ -126,8 +126,10 @@
     var task = known(text(c[4])) ? text(c[4]) : '';
     /* Backups from Halo's labour line text, e.g.
        "MD/Partner - ID: 0000169 - Summary: Professional Services - Time Taken (HH:MM): 08:00". */
-    var ms = /Summary:\s*(.*?)\s*-\s*Time Taken/i.exec(desc);
+    var ms = /Summary:\s*(.*?)\s*(?:-\s*Time Taken|-\s*Project:|-\s*Date:|$)/i.exec(desc);
     if (!task && ms) task = ms[1];
+    var mp = /Project:\s*(.*?)\s*(?:-\s*Date:|-\s*Time Taken|$)/i.exec(desc);
+    if (!phase && mp && known(mp[1])) phase = mp[1];
     var h = hours(text(c[2]));
     var mt = /Time Taken[^:]*:\s*(\d+:\d{2})/i.exec(desc);
     if (!h && mt) h = hours(mt[1]);
