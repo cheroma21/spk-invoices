@@ -16,8 +16,8 @@
     {
       "name": "Invoice",
       "source": "page-1.html",
-      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td>$STARTDATE{MM/dd/yyyy}</td>\n\t<td>$ENDDATE{MM/dd/yyyy}</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
-      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td>$STARTDATE{MM/dd/yyyy}</td>\n\t<td>$ENDDATE{MM/dd/yyyy}</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
+      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td class=\"d-start\"></td>\n\t<td class=\"d-end\"></td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td class=\"d-start\"></td>\n\t<td class=\"d-end\"></td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
     }
   ],
   "detailColumns": [
@@ -41,7 +41,7 @@
     "Remit To, Bill To and the Total Due box (amount + due date) sit side by side.",
     "Subheader row shows Due Date, PO #, Project (invoice Reference) and Memo (invoice note). Blank ones just print empty.",
     "Qty, Description and Amount line up under their headers; rows alternate shading.",
-    "Start and End show each line's license period (e.g. 12/15/2026 - 12/31/2026 for a partial month). They're blank on lines with no dates, such as hand-typed lines.",
+    "On an invoice generated from a recurring invoice: Start / End show the period (e.g. 11/01/2026 and 11/30/2026) and the {\u2026} text is gone from the description. Hand-added lines have blank Start / End.",
     "Subtotal + Tax Total = invoice total; Paid/Credited and Amount Due are correct after recording a payment.",
     "\"Thank you for the business!\" prints left of the totals.",
     "Currency shows in US dollars (Halo home currency must be USD).",
@@ -54,7 +54,7 @@
     "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
     "No barcode, per the shared design.",
     "One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).",
-    "Only Qty and Item Name are Halo detail columns. Start, End and Amount are printed by the row HTML (Sub HTML) from line variables, because Halo's custom columns don't fill in variables. Don't add more detail columns or the cells shift.",
-    "Start / End print the line's Start Date and End Date ($STARTDATE / $ENDDATE). Halo doesn't recognise $PERIODSTARTDATE / $PERIODENDDATE in invoice PDFs (tested in sandbox). Lines added by hand have no dates, so those cells print blank."
+    "Only Qty and Item Name are Halo detail columns. Amount comes from $SUM_PRICE in the row HTML. Don't add more detail columns or the cells shift.",
+    "Start / End: Halo doesn't fill line Start/End dates on generated recurring invoices; it appends the period to the description as {M/d/yyyy - M/d/yyyy}. A small script at the end of the page moves those dates into the Start / End cells. If Halo's PDF renderer doesn't run scripts, the period simply stays in the description."
   ]
 }
