@@ -30,16 +30,18 @@
   <div id="spk-banner" class="banner-txt" style="display:none"></div>
   <div class="note">$INVOICENOTE</div>
 
+  <!-- The invoice's agreement subtype; the script copies it into the Item cell of each line. -->
+  <div id="spk-subtype" style="display:none">$CONTRACTSUBTYPE</div>
+
   <table class="lines lines-fixed" id="spk-lines">
     <thead>
       <tr>
-        <th style="width:26%">Agreement Subtype</th>
+        <th style="width:24%">Item</th>
         <th>Description</th>
         <th class="num" style="width:16%">Amount</th>
       </tr>
     </thead>
     <tbody>
-      <tr class="group" id="row-group"><td id="spk-subtype">$CONTRACTSUBTYPE</td><td></td><td></td></tr>
       $INVOICELINES
     </tbody>
   </table>
@@ -77,8 +79,26 @@
   /* Hide empty optional facts. */
   if (!text(el('spk-po'))) show('row-po', false);
   if (!text(el('spk-ref'))) show('row-ref', false);
-  /* Agreement subtype row: hide when the invoice has no agreement. */
-  if (!text(el('spk-subtype'))) show('row-group', false);
+  /* Line table: Halo prints its item group (e.g. "Managed Services") as a row with no amount.
+     Turn it into a full-width, left-aligned category header without Halo's leading icon,
+     and move it to the top when there is only one group. Every other line gets the
+     agreement subtype in its Item cell. */
+  var body = el('spk-lines').getElementsByTagName('tbody')[0];
+  var trs = body.getElementsByTagName('tr'), groups = [], lineRows = [], r;
+  for (r = 0; r < trs.length; r++) {
+    var tds = trs[r].getElementsByTagName('td');
+    if (tds.length < 3) continue;
+    if (text(tds[2]) === '') groups.push(trs[r]); else lineRows.push(trs[r]);
+  }
+  for (r = 0; r < groups.length; r++) {
+    var g = groups[r], label = text(g.getElementsByTagName('td')[1]);
+    label = label.replace(/^[^A-Za-z0-9(]+/, '');
+    g.className = 'group';
+    g.innerHTML = '<td colspan="3" style="text-align:left">' + label + '</td>';
+  }
+  if (groups.length === 1 && body.firstChild !== groups[0]) body.insertBefore(groups[0], body.firstChild);
+  var subtype = text(el('spk-subtype'));
+  for (r = 0; r < lineRows.length; r++) lineRows[r].getElementsByTagName('td')[0].innerHTML = subtype;
 
   /* Billing period: recurring line descriptions end with {M/d/yyyy - M/d/yyyy}
      (set by the recurring line description template). Take it off each line,
