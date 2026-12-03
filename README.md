@@ -28,7 +28,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | 2a | Software Resale | **Done: tested in sandbox (template id 31).** No reports. License Start / End split out of the line description by script |
 | 1a | Recurring (managed services) | **Done: tested in sandbox.** No reports. Item column from `$CONTRACTSUBTYPE`; Terms, period banner, hidden empty rows and payment rows by script |
 | 1b | Milestone | Built: ready for sandbox test. No reports. Project from `$CONTRACTREF` (falls back to Reference); Terms and payment rows by script |
-| 4a | T&M Daily Summary (customer-specific) | Built, not tested in Halo. No reports. Page 1 Phase / Task summary, page 2 daily totals (all agents) by script |
+| 4a | T&M Daily Summary (customer-specific) | **Done: tested in sandbox** (Phase still shows the project until a milestone variable is found). No reports. Page 1 Phase / Task summary, page 2 daily totals (all agents) by script |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Not started |
 | 5 | T&M Summarized | Not started |
@@ -53,6 +53,9 @@ Templates are loaded into Halo by hand, sandbox first: follow `dist/sandbox/<tem
 - Halo's PDF renderer **runs JavaScript**. Plain ES5 inline scripts at the end of the page can rearrange or hide content.
 - Line variables (e.g. `$SUM_PRICE`, `$STARTDATE`) work in the row HTML (Sub HTML). Custom detail columns print variables as literal text.
 - `$CONTRACTSUBTYPE` prints the invoice's agreement subtype name (e.g. Managed Service Desk). Works in Main HTML, no report needed.
+- Time-entry variables (`$ACTIONWHEN`, `$PARENT_SYMPTOM`, `$SYMPTOM`) are **not** filled on invoice lines in the PDF. Put them in the Charge Rate invoice description instead (Configuration → Billing → Charge Rates); that text becomes the line description, which a template script can read.
+- `$PAGEBREAK` works in Main HTML and starts a new PDF page.
+- Time must be **reviewed** (Ready for Invoicing → Awaiting Review → Review) before it can be invoiced.
 - `$PERIODSTARTDATE` / `$PERIODENDDATE` are not recognised in invoice PDFs. Generated recurring invoices leave line Start/End dates empty and append the period to the description as `{M/d/yyyy - M/d/yyyy}`.
 - Halo applies its Margin setting to the body only; the footer has its own inset. Page size defaults to A4 unless overridden (8.5 x 11).
 
