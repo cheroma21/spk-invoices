@@ -1,6 +1,6 @@
 {
   "haloName": "SPK - T&M Daily Summary",
-  "usedFor": "Customer-specific time and materials invoices (e.g. P2E): page 1 summary by Phase / Task, page 2 hours and amount per day with all agents combined.",
+  "usedFor": "Customer-specific time and materials invoices: page 1 summary by Phase / Task, page 2 hours and amount per day with all agents combined.",
   "base": "Basic Invoice Pdf (Halo template id 6)",
   "settings": {
     "Type": "Invoice",
@@ -54,7 +54,7 @@
     "Halo's milestone name (e.g. Consulting) has no PDF variable, so Phase uses the project name rather than the milestone.",
     "Only Item Name and Quantity are Halo detail columns, in that order. The date, hidden Phase / Task cells and Amount are in the row HTML. Don't add more detail columns or the cells shift.",
     "$PAGEBREAK starts page 2. If scripts don't run, page 1 shows no summary and page 2 shows Halo's individual time lines.",
-    "Named generically so it can be assigned to P2E (or any client) in Halo; the repo holds no customer data."
+    "Named generically so it can be assigned to any client in Halo; the repo holds no customer data."
   ],
   "description": "T&M invoices with a page 1 Phase / Task summary and page 2 daily totals (all agents combined). Source: github cheroma21/spk-invoices, templates/tm-daily-summary."
 }
