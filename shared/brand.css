@@ -45,7 +45,7 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 .lines tr { page-break-inside: avoid; }
 .lines tr.alt td { background: #F6F6F6; }
 .lines tr.group > td { font-weight: bold; color: #003830; border-bottom: 1px solid #81BE41; }
-.lines tr.group .rpt td { padding: 0; font-weight: bold; color: #003830; }
+.lines tr.group .rpt td { padding: 0; border: 0; font-weight: bold; color: #003830; }
 .num, .lines thead th.num { text-align: right; white-space: nowrap; }
 /* Quantity columns are centred (header and values) on every template */
 .ctr, .lines thead th.ctr { text-align: center; white-space: nowrap; }
