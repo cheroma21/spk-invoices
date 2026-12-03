@@ -24,7 +24,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 |---|---|---|
 | 1 | Fixed / Milestone / Recurring | Built: ready for test in Halo |
 | 2 | Resale (incl. Sublease) | Built: no reports needed. Hardware layout (Qty, Description, Amount) |
-| 2a | Software Resale | Built: no reports needed. Adds license Start / End per line. Loaded in sandbox as template id 31 |
+| 2a | Software Resale | **Tested in sandbox (template id 31), working.** No reports. License Start / End split out of the line description by script |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Not started |
 | 5 | T&M Summarized | Not started |
@@ -38,6 +38,13 @@ node tools/preview.js <template> [sample] # render preview/out/<sample>.pdf with
 ```
 
 Templates are loaded into Halo by hand, sandbox first: follow `dist/sandbox/<template>/SETUP.md`. The first time, create the shared reports in that environment's Report Center, put their ids in `config.json` under that environment, and rebuild so the page HTML references the real `$REPORT<id>DATA`.
+
+## Halo PDF findings (from sandbox testing)
+
+- Halo's PDF renderer **runs JavaScript**. Plain ES5 inline scripts at the end of the page can rearrange or hide content.
+- Line variables (e.g. `$SUM_PRICE`, `$STARTDATE`) work in the row HTML (Sub HTML). Custom detail columns print variables as literal text.
+- `$PERIODSTARTDATE` / `$PERIODENDDATE` are not recognised in invoice PDFs. Generated recurring invoices leave line Start/End dates empty and append the period to the description as `{M/d/yyyy - M/d/yyyy}`.
+- Halo applies its Margin setting to the body only; the footer has its own inset. Page size defaults to A4 unless overridden (8.5 x 11).
 
 The Halo MCP connection used during development points at production and is used read-only. Nothing is written to Halo from here.
 
