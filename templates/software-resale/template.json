@@ -36,17 +36,17 @@
     },
     {
       "sequence": 3,
-      "field": "Start Date",
+      "field": "Custom column: $PERIODSTARTDATE{MM/dd/yyyy}",
       "title": "Start",
       "align": "left",
-      "verify": "If the column edit has a date format option, use MM/dd/yyyy."
+      "verify": "If the custom column doesn't accept the {MM/dd/yyyy} format, use $PERIODSTARTDATE alone."
     },
     {
       "sequence": 4,
-      "field": "End Date",
+      "field": "Custom column: $PERIODENDDATE{MM/dd/yyyy}",
       "title": "End",
       "align": "left",
-      "verify": "If the column edit has a date format option, use MM/dd/yyyy."
+      "verify": "If the custom column doesn't accept the {MM/dd/yyyy} format, use $PERIODENDDATE alone."
     },
     {
       "sequence": 5,
@@ -74,6 +74,7 @@
     "Project prints the invoice's Reference field. Put the project name there when raising resale invoices.",
     "No barcode, per the shared design.",
     "One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).",
-    "Detail column count must match the 5 header cells (Qty, Description, Start, End, Amount) or the columns shift."
+    "Detail column count must match the 5 header cells (Qty, Description, Start, End, Amount) or the columns shift.",
+    "Start / End use the line's billing period, which Halo sets when it generates the invoice from a recurring invoice (including pro-rata lines). Invoice lines can't be given dates by hand in the invoice editor, so test with a generated invoice."
   ]
 }
