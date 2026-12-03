@@ -77,6 +77,14 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 /* Fixed layout makes the header widths stick, instead of the browser squeezing short columns */
 .lines-fixed { table-layout: fixed; }
 .lines-fixed td { word-wrap: break-word; }
+
+/* Recurring (managed services) pieces: label/value facts list, period banner text, per-line period, balance row */
+.facts { border-collapse: collapse; margin-top: 12px; }
+.facts td { padding: 0 6px 0 0; line-height: 1.5; vertical-align: top; }
+.facts td.k { font-weight: bold; color: #003830; white-space: nowrap; }
+.banner-txt { margin-top: 16px; font-weight: bold; font-size: 11pt; color: #003830; }
+.lines .per { font-size: 8.5pt; color: #555555; margin-top: 2px; }
+.totals tr.balance td { font-weight: bold; color: #003830; }
 </style>
 </head>
 <body>
