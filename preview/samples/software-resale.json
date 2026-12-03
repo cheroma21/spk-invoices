@@ -43,8 +43,8 @@
     ]
   ],
   "lineVars": [
-    "PERIODSTARTDATE",
-    "PERIODENDDATE",
+    "STARTDATE",
+    "ENDDATE",
     "SUM_PRICE"
   ]
 }

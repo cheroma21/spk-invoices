@@ -67,4 +67,4 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - No barcode, per the shared design.
 - One text column: Halo's Item Name (item name/description) under the header Description. Long Description is not printed. Halo's item group row stands in for NetSuite's Item (Hardware, Software).
 - Only Qty and Item Name are Halo detail columns. Start, End and Amount are printed by the row HTML (Sub HTML) from line variables, because Halo's custom columns don't fill in variables. Don't add more detail columns or the cells shift.
-- Start / End are the line's billing period, which Halo sets when it generates the invoice from a recurring invoice (including pro-rata lines).
+- Start / End print the line's Start Date and End Date ($STARTDATE / $ENDDATE). Halo doesn't recognise $PERIODSTARTDATE / $PERIODENDDATE in invoice PDFs (tested in sandbox). Lines added by hand have no dates, so those cells print blank.
