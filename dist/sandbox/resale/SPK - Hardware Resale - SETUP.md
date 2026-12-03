@@ -60,6 +60,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - [ ] Currency shows in US dollars (Halo home currency must be USD).
 - [ ] Halo's item group row (e.g. "Pax 8 Items") prints above its lines as the category heading.
 - [ ] Unit Price is the price per item before tax, formatted like Amount (e.g. $210.00), and Qty x Unit Price = Amount.
+- [ ] Halo's item group (e.g. Hardware) prints as a full-width, left-aligned category header directly under the green header row, with no icon in front.
 
 ## Notes
 
@@ -69,3 +70,4 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - No barcode, per the shared design.
 - A small script shows credits as -$308.00 instead of Halo's $-308.00.
 - Only Qty and Item Name are Halo detail columns; Unit Price ($PRICE) and Amount ($SUM_PRICE) come from the row HTML. Halo's item group row stands in for NetSuite's Item (Hardware, Software).
+- Halo's item group row is spotted as the row with no amount. A script makes it a full-width, left-aligned header, strips any leading icon or symbol, and moves it to the top when there is only one group.

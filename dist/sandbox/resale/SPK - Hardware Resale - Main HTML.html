@@ -130,7 +130,7 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
     <tr><td>$DUEDATE{MM/dd/yyyy}</td><td>$CUSTOMERPONUMBER</td><td>$REFERENCE</td><td class="note">$INVOICENOTE</td></tr>
   </table>
 
-  <table class="lines lines-fixed">
+  <table class="lines lines-fixed" id="spk-lines">
     <thead>
       <tr>
         <th class="ctr" style="width:8%">Qty</th>
@@ -160,8 +160,28 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 
 </div>
 <script type="text/javascript">
-/* Halo prints credits as "$-308.00"; show them as "-$308.00". Plain ES5. */
+/* Plain ES5 for older PDF renderers. If scripts don't run, the invoice still prints as Halo lays it out. */
 (function () {
+  function text(e) { return e ? (e.textContent || e.innerText || '').replace(/^\s+|\s+$/g, '') : ''; }
+  /* Halo prints its item group (e.g. "Hardware") as a row with no amount. Turn it into a full-width,
+     left-aligned category header without any leading icon, and move it to the top when there is only one group. */
+  var table = document.getElementById('spk-lines');
+  if (table) {
+    var body = table.getElementsByTagName('tbody')[0];
+    var trs = body.getElementsByTagName('tr'), groups = [], r;
+    for (r = 0; r < trs.length; r++) {
+      var tds = trs[r].getElementsByTagName('td');
+      if (tds.length < 4) continue;
+      if (text(tds[tds.length - 1]) === '') groups.push(trs[r]);
+    }
+    for (r = 0; r < groups.length; r++) {
+      var label = text(groups[r].getElementsByTagName('td')[1]).replace(/^[^A-Za-z0-9(]+/, '');
+      groups[r].className = 'group';
+      groups[r].innerHTML = '<td colspan="4" style="text-align:left">' + label + '</td>';
+    }
+    if (groups.length === 1 && body.firstChild !== groups[0]) body.insertBefore(groups[0], body.firstChild);
+  }
+  /* Halo prints credits as "$-308.00"; show them as "-$308.00". */
   var all = document.getElementsByTagName('td');
   for (var j = 0; j < all.length; j++) {
     all[j].innerHTML = all[j].innerHTML.replace(/\$\s*-\s*(\d)/g, '-$$$1');
