@@ -1,0 +1,228 @@
+<html>
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+/* Sparkhound invoice styles: shared by every SPK invoice template.
+   Brand: Dark Green #003830, Sparkhound Green #81BE41 (accent only), Off White #F6F6F6, Black #171f27.
+   Arial is the brand's approved fallback for Interstate (not available to Halo's PDF renderer).
+   Layout uses tables rather than flexbox, which PDF renderers handle more reliably. */
+
+body { margin: 0; background: #ffffff; color: #171f27; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; }
+/* Halo pages have no doctype, so renderers may use quirks mode, where tables don't inherit font settings. */
+table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
+/* Halo applies only a ~10pt page margin to the body but insets its footer ~38pt; pad the body so both line up. */
+.inv { padding: 26pt 27pt 0 27pt; }  /* top: ~0.5in from the page edge with Halo's 10pt margin */
+
+/* Top bar: logo left, INVOICE right, dark green rule below */
+.inv-top { width: 100%; border-collapse: collapse; border-bottom: 2px solid #003830; }
+.inv-top td { vertical-align: bottom; padding: 0 0 8px 0; }
+.inv-logo { max-height: 44px; }
+.inv-title { text-align: right; font-family: "Arial Black", Arial, Helvetica, sans-serif; font-weight: 900; font-size: 22pt; color: #003830; letter-spacing: 1px; }
+
+/* Invoice facts: Invoice #, Date, then report rows (Terms, Project, Customer PO) */
+.inv-meta { margin-top: 12px; line-height: 1.5; }
+.inv-meta .k, .rpt-facts td:first-child { font-weight: bold; color: #003830; }
+.rpt-facts td { line-height: 1.5; }
+.rpt-facts td:first-child { padding-right: 4px; }
+
+/* To / From */
+.addr { width: 100%; border-collapse: collapse; margin-top: 14px; }
+.addr td { width: 50%; vertical-align: top; line-height: 1.4; padding-right: 18px; }
+.addr .lbl { font-weight: bold; color: #003830; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.5px;
+             border-bottom: 1px solid #81BE41; padding-bottom: 2px; margin-bottom: 4px; }
+
+/* Report slots: Halo renders a report as table rows with a header row; we only want the values */
+.rpt { border-collapse: collapse; }
+.rpt th { display: none; }
+.rpt td { padding: 0 6px 0 0; }
+
+/* Period banner + Accounting's Additional Text */
+.banner { margin-top: 16px; }
+.banner td { font-weight: bold; font-size: 11pt; color: #003830; }
+.note { margin-top: 6px; white-space: pre-line; }
+
+/* Line items */
+.lines { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.lines thead { display: table-header-group; }
+.lines thead th { background: #003830; color: #ffffff; font-weight: bold; text-align: left; padding: 6px 8px; font-size: 9pt; }
+.lines td { padding: 5px 8px; vertical-align: top; border-bottom: 1px solid #e3e3e3; }
+.lines tr { page-break-inside: avoid; }
+.lines tr.alt td { background: #F6F6F6; }
+.lines tr.group > td { font-weight: bold; color: #003830; border-bottom: 1px solid #81BE41; }
+.lines tr.group .rpt td { padding: 0; font-weight: bold; color: #003830; }
+.num, .lines thead th.num { text-align: right; white-space: nowrap; }
+/* Quantity columns are centred (header and values) on every template */
+.ctr, .lines thead th.ctr { text-align: center; white-space: nowrap; }
+
+/* Totals */
+.totals { margin-left: auto; border-collapse: collapse; margin-top: 10px; }
+.totals td { padding: 4px 8px; text-align: right; }
+.totals tr.grand td { font-weight: bold; font-size: 11pt; color: #003830; border-top: 2px solid #81BE41; }
+.rpt-pay { margin-left: auto; }
+.rpt-pay td { padding: 3px 8px; text-align: right; }
+
+/* Resale (NetSuite-style) pieces: three-column address row with a Total Due box, subheader row, thank-you */
+.addr3 td { width: 33%; }
+.due-box { text-align: right; padding-right: 0 !important; }
+.due-box .lbl { text-align: right; }
+.due-amt { font-size: 16pt; font-weight: bold; color: #003830; margin: 2px 0; }
+.subhead { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.subhead th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.5px; color: #003830;
+              border-bottom: 1px solid #81BE41; padding: 0 8px 2px 0; }
+.subhead td { vertical-align: top; padding: 4px 8px 0 0; width: 20%; }
+.subhead td.note { width: 40%; margin: 0; }
+.foot-wrap { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.foot-wrap > tbody > tr > td, .foot-wrap > tr > td { vertical-align: top; padding: 0; }
+.thanks { padding-top: 6px !important; font-style: italic; color: #003830; }
+/* Fixed layout makes the header widths stick, instead of the browser squeezing short columns */
+.lines-fixed { table-layout: fixed; }
+.lines-fixed td { word-wrap: break-word; }
+
+/* Recurring (managed services) pieces: label/value facts list, period banner text, per-line period, balance row */
+.facts { border-collapse: collapse; margin-top: 12px; }
+.facts td { padding: 0 6px 0 0; line-height: 1.5; vertical-align: top; }
+.facts td.k { font-weight: bold; color: #003830; white-space: nowrap; }
+.banner-txt { margin-top: 16px; font-weight: bold; font-size: 11pt; color: #003830; }
+.lines .per { font-size: 8.5pt; color: #555555; margin-top: 2px; }
+.totals tr.balance td { font-weight: bold; color: #003830; }
+</style>
+</head>
+<body>
+<div class="inv">
+
+  <table class="inv-top">
+    <tr>
+      <td><img class="inv-logo" src="$ORLOGOSRC" alt="Sparkhound"></td>
+      <td class="inv-title">INVOICE</td>
+    </tr>
+  </table>
+
+  <!-- Rows with an id are shown or hidden by the script at the end of the page. -->
+  <table class="facts">
+    <tr><td class="k">Invoice #</td><td>$INVOICEID</td></tr>
+    <tr><td class="k">Date:</td><td id="spk-invdate">$INVOICEDATE{MM/dd/yyyy}</td></tr>
+    <tr id="row-terms" style="display:none"><td class="k">Terms:</td><td id="spk-terms"></td></tr>
+    <tr><td class="k">Due Date:</td><td id="spk-duedate">$DUEDATE{MM/dd/yyyy}</td></tr>
+    <tr id="row-project"><td class="k">Project:</td><td id="spk-ref">$REFERENCE</td></tr>
+    <tr id="row-po"><td class="k">Customer PO:</td><td id="spk-po">$CUSTOMERPONUMBER</td></tr>
+  </table>
+
+  <table class="addr">
+  <tr>
+    <td>
+      <div class="lbl">To</div>
+      <div>$AREA</div>
+      <div>$INVOICEADDRESS1</div>
+      <div>$INVOICEADDRESS2</div>
+      <div>$INVOICEADDRESS3</div>
+      <div>$INVOICEADDRESS4 $INVOICEPOSTCODE</div>
+    </td>
+    <td>
+      <div class="lbl">From</div>
+      <div>Sparkhound</div>
+      <div>Remit to:</div>
+      <div>P.O. Box 53885</div>
+      <div>Lafayette, LA 70505-3885</div>
+      <div>225-216-1500</div>
+    </td>
+  </tr>
+</table>
+
+  <div id="spk-banner" class="banner-txt" style="display:none"></div>
+  <div class="note">$INVOICENOTE</div>
+
+  <table class="lines" id="spk-lines">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="num" style="width:18%">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group" id="row-group"><td colspan="2">$REFERENCE</td></tr>
+      $INVOICELINES
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr id="row-subtotal"><td>Subtotal</td><td class="num">$INVOICESUBTOTAL</td></tr>
+    <tr id="row-tax"><td>Tax</td><td class="num" id="spk-tax">$INVOICETAXTOTAL</td></tr>
+    <tr class="grand"><td>Total</td><td class="num">$INVOICETOTAL</td></tr>
+    <tr id="row-paid" style="display:none"><td>Payments to date</td><td class="num" id="spk-paid">$INVOICEPAIDANDCREDITTOTAL</td></tr>
+    <tr id="row-balance" class="balance" style="display:none"><td>Balance Due</td><td class="num">$INVOICEDUETOTAL</td></tr>
+  </table>
+
+</div>
+<script type="text/javascript">
+/* Fills in what Halo has no variable or show-if for. Plain ES5 for older PDF renderers.
+   If scripts don't run, the invoice still prints: Terms, banner and payment rows just stay hidden. */
+(function () {
+  function el(id) { return document.getElementById(id); }
+  function text(e) { return e ? (e.textContent || e.innerText || '').replace(/^\s+|\s+$/g, '') : ''; }
+  function show(id, on) { var e = el(id); if (e) e.style.display = on ? '' : 'none'; }
+  function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  function date(s) { var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); return m ? new Date(+m[3], m[1] - 1, +m[2]) : null; }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(d) { return two(d.getMonth() + 1) + '/' + two(d.getDate()) + '/' + d.getFullYear(); }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  /* Terms: whole days from invoice date to due date. */
+  var inv = date(text(el('spk-invdate'))), due = date(text(el('spk-duedate')));
+  if (inv && due) {
+    var days = Math.round((due - inv) / 86400000);
+    el('spk-terms').innerHTML = days > 0 ? 'Net ' + days : 'Due on Receipt';
+    show('row-terms', true);
+  }
+
+  /* Hide empty optional facts. */
+  if (!text(el('spk-po'))) show('row-po', false);
+  if (!text(el('spk-ref'))) { show('row-project', false); show('row-group', false); }
+
+  /* Billing period: recurring line descriptions end with {M/d/yyyy - M/d/yyyy}
+     (set by the recurring line description template). Take it off each line,
+     build the banner from the first full-month period (else the first period found),
+     and show a line's own dates only when they differ from the banner's. */
+  var re = /\s*\{\s*(\d{1,2}\/\d{1,2}\/\d{4})\s*-\s*(\d{1,2}\/\d{1,2}\/\d{4})\s*\}\s*$/;
+  var rows = el('spk-lines').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+  var found = [], i, m;
+  for (i = 0; i < rows.length; i++) {
+    var cells = rows[i].getElementsByTagName('td');
+    if (cells.length < 2) continue;
+    m = re.exec(cells[0].innerHTML);
+    if (!m) continue;
+    cells[0].innerHTML = cells[0].innerHTML.replace(re, '');
+    found.push({ cell: cells[0], start: date(m[1]), end: date(m[2]) });
+  }
+  if (found.length) {
+    var main = found[0];
+    for (i = 0; i < found.length; i++) {
+      var s = found[i].start, e = found[i].end;
+      var lastDay = new Date(s.getFullYear(), s.getMonth() + 1, 0).getDate();
+      if (s.getDate() === 1 && e.getMonth() === s.getMonth() && e.getFullYear() === s.getFullYear() && e.getDate() === lastDay) { main = found[i]; break; }
+    }
+    var ms = main.start, me = main.end;
+    var fullMonth = ms.getDate() === 1 && me.getMonth() === ms.getMonth() && me.getDate() === new Date(ms.getFullYear(), ms.getMonth() + 1, 0).getDate();
+    el('spk-banner').innerHTML = fullMonth
+      ? MONTHS[ms.getMonth()] + ' ' + ms.getFullYear() + ' Services'
+      : 'Services ' + fmt(ms) + ' - ' + fmt(me);
+    show('spk-banner', true);
+    for (i = 0; i < found.length; i++) {
+      if (found[i].start - ms !== 0 || found[i].end - me !== 0) {
+        found[i].cell.innerHTML += '<div class="per">' + fmt(found[i].start) + ' - ' + fmt(found[i].end) + '</div>';
+      }
+    }
+  }
+
+  /* Totals: Subtotal/Tax only when there is tax; payments only once something is paid or credited. */
+  if (num(text(el('spk-tax'))) === 0) { show('row-subtotal', false); show('row-tax', false); }
+  if (num(text(el('spk-paid'))) !== 0) { show('row-paid', true); show('row-balance', true); }
+
+  /* Halo prints credits as "$-308.00"; show them as "-$308.00". */
+  var all = document.getElementsByTagName('td');
+  for (i = 0; i < all.length; i++) {
+    all[i].innerHTML = all[i].innerHTML.replace(/\$\s*-\s*(\d)/g, '-$$$1');
+  }
+})();
+</script>
+</body>
+</html>

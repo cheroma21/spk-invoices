@@ -1,0 +1,59 @@
+{
+  "haloName": "SPK - Recurring",
+  "usedFor": "Managed services and other recurring (monthly) invoices generated from Halo recurring invoices.",
+  "base": "Basic Invoice Pdf (Halo template id 6)",
+  "settings": {
+    "Type": "Invoice",
+    "Orientation": "Portrait",
+    "Margin": 10,
+    "Include Header": "No",
+    "Include Footer": "Yes, HTML",
+    "Footer Height": 20,
+    "Override page width (inches)": 8.5,
+    "Override page height (inches)": 11
+  },
+  "pages": [
+    {
+      "name": "Invoice",
+      "source": "page-1.html",
+      "subhtml": "<tr>\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t$DETAILSLINE\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
+    }
+  ],
+  "detailColumns": [
+    {
+      "sequence": 1,
+      "field": "Item Name",
+      "systemUse": "NAME",
+      "title": "Description",
+      "align": "left"
+    }
+  ],
+  "reports": [],
+  "tests": [
+    "Logo, INVOICE title, green rule and footer render; footer shows \"Page 1 of 1\".",
+    "Facts list: Invoice #, Date, Terms (e.g. Net 30, worked out from Date and Due Date), Due Date, Project (invoice Reference), Customer PO.",
+    "Clear the Customer PO on a test invoice: the Customer PO row disappears. Clear the Reference: the Project row and the project heading above the lines disappear.",
+    "To / From side by side; From shows Sparkhound, Remit to, the P.O. Box and phone.",
+    "Banner reads \"<Month> <Year> Services\" for the billing period (e.g. November 2026 Services on the 12/01 invoice in arrears).",
+    "The invoice note (Additional Text) prints under the banner, with line breaks kept. Blank note prints nothing.",
+    "The project name (Reference) prints as a heading row above the lines; Halo's item group row, if any, prints too.",
+    "Each line shows its description with the {…} period text removed, and its total on the right.",
+    "A pro-rata line (period different from the banner) shows its own dates in small text under the description.",
+    "With no tax: only Total shows. With tax: Subtotal, Tax and Total show.",
+    "Record a part payment: Payments to date and Balance Due appear under Total.",
+    "Credits print as -$100.00, not $-100.00.",
+    "Amounts show in US dollars with $ and commas (Halo home currency must be USD)."
+  ],
+  "notes": [
+    "No Report Center reports needed. Terms, the banner, hiding empty rows and the payment rows are done by a small script at the end of the page.",
+    "If Halo's PDF renderer doesn't run the script: Terms and the banner don't print, payment rows stay hidden, empty PO/Project rows print blank, and the {…} period stays in the line description. Software Resale already proved the script runs in Halo.",
+    "Project comes from the invoice Reference field. Set it once on the recurring invoice (e.g. the contract name) and every generated invoice carries it.",
+    "Terms is days from invoice date to due date: 30 days prints Net 30, 0 prints Due on Receipt.",
+    "The banner comes from the first full-month period found in the line descriptions, else the first period. With no period text (hand-made invoice), no banner prints.",
+    "The period text comes from the recurring line description template {$periodStartDate - $periodEndDate}. Lines without it just print their description.",
+    "Changes from the NetSuite layout: the always-empty Notes column is gone; the client name prints once in To; Due Date is added; Subtotal/Tax only when there's tax; Payments to date and Balance Due only once something is paid; Project prints once as a heading instead of its own column.",
+    "Only Item Name is a Halo detail column. Total comes from $SUM_PRICE in the row HTML. Don't add more detail columns or the cells shift."
+  ],
+  "description": "Managed services / recurring invoices: period banner, project heading, Terms and conditional payment rows. Source: github cheroma21/spk-invoices, templates/recurring."
+}
