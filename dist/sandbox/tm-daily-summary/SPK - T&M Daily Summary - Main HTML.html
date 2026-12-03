@@ -206,6 +206,12 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return (neg ? '-$' : '$') + p[0] + '.' + p[1];
   }
+  /* Value after "Label:" in a " - "-separated line text, up to the next " - Label:" or the end.
+     Ignored if Halo printed the variable name instead of a value. */
+  function field(t, label) {
+    var m = new RegExp(label + '(?:\\s*\\([^)]*\\))?:\\s*(.*?)\\s*(?=\\s-\\s[A-Z][A-Za-z /()]*:|$)').exec(t || '');
+    return m && known(m[1]) ? m[1] : '';
+  }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   /* Terms: whole days from invoice date to due date. */
@@ -229,21 +235,20 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
     if (!d) d = date(desc);
     var phase = known(text(c[3])) ? text(c[3]) : '';
     var task = known(text(c[4])) ? text(c[4]) : '';
-    /* Backups from Halo's labour line text, e.g.
-       "MD/Partner - ID: 0000169 - Summary: Professional Services - Time Taken (HH:MM): 08:00". */
-    var ms = /Summary:\s*(.*?)\s*(?:-\s*Time Taken|-\s*Project:|-\s*Date:|$)/i.exec(desc);
-    if (!task && ms) task = ms[1];
-    var mp = /Project:\s*(.*?)\s*(?:-\s*Date:|-\s*Time Taken|$)/i.exec(desc);
-    if (!phase && mp && known(mp[1])) phase = mp[1];
+    /* Backups from Halo's labour line text (the Charge Rate description), e.g.
+       "MD/Partner - ID: 0000169 - Summary: Professional Services - Time Taken (HH:MM): 08:00
+        - Project: Consulting Services - Milestone: Consulting - Date: 12/01/2026". */
+    var proj = field(desc, 'Project'), mile = field(desc, 'Milestone');
+    if (!task) task = field(desc, 'Summary');
+    if (mile) phase = mile; else if (!phase) phase = proj;
     var h = hours(text(c[2]));
-    var mt = /Time Taken[^:]*:\s*(\d+:\d{2})/i.exec(desc);
-    if (!h && mt) h = hours(mt[1]);
-    lines.push({ date: d, phase: phase, task: task, hours: h, amount: num(text(c[5])) });
+    if (!h) h = hours(field(desc, 'Time Taken'));
+    lines.push({ date: d, project: proj, phase: phase, task: task, hours: h, amount: num(text(c[5])) });
   }
 
-  /* Project: agreement reference, else the first line's phase (parent ticket), else the invoice Reference. */
+  /* Project: agreement reference, else the first line's project (parent ticket), else the invoice Reference. */
   var cref = text(el('spk-contractref')), ref = text(el('spk-ref'));
-  var project = known(cref) ? cref : (lines.length && lines[0].phase) ? lines[0].phase : ref;
+  var project = known(cref) ? cref : (lines.length && lines[0].project) ? lines[0].project : ref;
   if (project) { el('spk-project').innerHTML = esc(project); show('row-project', true); }
   if (!ref || ref === project) show('row-ref', false);
   if (!text(el('spk-po'))) show('row-po', false);

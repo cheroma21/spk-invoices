@@ -63,7 +63,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 ## Notes
 
 - Sandbox test (invoice 15): the script runs, $PAGEBREAK works, Task and Hours come through. $ACTIONWHEN, $PARENT_SYMPTOM and $SYMPTOM are NOT filled in the row HTML, so the date and Phase must come from the labour line text.
-- Labour line text comes from each Charge Rate's invoice description (Configuration > Billing > Charge Rates). Halo's default is "<rate> - ID: <ticket> - Summary: <task> - Time Taken (HH:MM): <hh:mm>". Append " - Project: " + the parent ticket summary variable + " - Date: " + the action date variable in MM/dd/yyyy. The script reads Summary (Task), Project (Phase), Date and Time Taken from that text.
+- Labour line text comes from each Charge Rate's invoice description (Configuration > Billing > Charge Rates). Halo's default is "<rate> - ID: <ticket> - Summary: <task> - Time Taken (HH:MM): <hh:mm>". Append " - Project: $PARENT_SYMPTOM - Milestone: <milestone variable> - Date: $ACTIONWHEN{MM/dd/yyyy}". The script reads Summary (Task), Project (header), Milestone (Phase; falls back to Project), Date and Time Taken from that text. Halo documents no milestone variable; if none works, Phase shows the project name.
 - No Report Center reports. The script at the end of the page reads Halo's individual time lines (printed on page 2), groups them by Phase / Task and day, replaces them with the daily totals and fills the page 1 summary.
 - Halo's milestone name (e.g. Consulting) has no PDF variable, so Phase uses the project name rather than the milestone.
 - Only Item Name and Quantity are Halo detail columns, in that order. The date, hidden Phase / Task cells and Amount are in the row HTML. Don't add more detail columns or the cells shift.

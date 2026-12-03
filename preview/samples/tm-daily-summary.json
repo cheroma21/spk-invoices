@@ -24,7 +24,7 @@
   },
   "lines": [
     [
-      "MD/Partner - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Date: 12/01/2026",
+      "MD/Partner - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Milestone: Modernization - Date: 12/01/2026",
       "8.00",
       "$ACTIONWHEN",
       "$PARENT_SYMPTOM",
@@ -32,7 +32,7 @@
       "$1,600.00"
     ],
     [
-      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 09:00 - Project: Example Data Modernization - Date: 12/01/2026",
+      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 09:00 - Project: Example Data Modernization - Milestone: Modernization - Date: 12/01/2026",
       "9.00",
       "$ACTIONWHEN",
       "$PARENT_SYMPTOM",
@@ -40,7 +40,7 @@
       "$1,350.00"
     ],
     [
-      "MD/Partner - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 06:30 - Project: Example Data Modernization - Date: 12/02/2026",
+      "MD/Partner - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 06:30 - Project: Example Data Modernization - Milestone: Modernization - Date: 12/02/2026",
       "6.50",
       "$ACTIONWHEN",
       "$PARENT_SYMPTOM",
@@ -48,7 +48,7 @@
       "$1,300.00"
     ],
     [
-      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Date: 12/02/2026",
+      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Milestone: Modernization - Date: 12/02/2026",
       "8.00",
       "$ACTIONWHEN",
       "$PARENT_SYMPTOM",
@@ -56,7 +56,7 @@
       "$1,200.00"
     ],
     [
-      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Date: 12/03/2026",
+      "Senior Consultant - ID: 0000123 - Summary: Professional Services - Time Taken (HH:MM): 08:00 - Project: Example Data Modernization - Milestone: Modernization - Date: 12/03/2026",
       "8.00",
       "$ACTIONWHEN",
       "$PARENT_SYMPTOM",
