@@ -69,3 +69,4 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - One row per time entry (notes differ per entry), not one per day.
 - Only Item Name and Quantity are Halo detail columns, in that order. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.
 - Named generically so it can be assigned to any client in Halo; the repo holds no customer data.
+- Halo appears to cut each invoice line's text at about 255 characters (seen in the sandbox: notes cut off at the same point on every line from one charge rate). Notes come last, so they are what gets cut. Keep the Charge Rate description short: drop "ID: $FAULTID" and "Time Taken (HH:MM): ..." (hours come from Quantity), e.g. "<Rate name> - Summary: $SYMPTOM - Project: $PARENT_SYMPTOM - Date: $ACTIONWHEN{MM/dd/yyyy} - Notes: $ACTIONNOTE".

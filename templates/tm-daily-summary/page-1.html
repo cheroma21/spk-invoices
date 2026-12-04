@@ -105,12 +105,14 @@
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return (neg ? '-$' : '$') + p[0] + '.' + p[1];
   }
-  /* Value after "Label:" in the line text, up to the next known " - Label:" (ID, Summary, Time Taken,
+  /* Value after "Label:" in the line text, up to the next known "- Label:" (ID, Summary, Time Taken,
      Project, Milestone, Date, Notes) or the end, so task names like "Analyst - Onsite: Pat" stay whole.
-     Ignored if Halo printed the variable name instead of a value. */
+     An empty part (e.g. "Milestone: - Date:") gives an empty value. Ignored if Halo printed the variable
+     name instead of a value. */
   function field(t, label) {
-    var m = new RegExp(label + '(?:\\s*\\([^)]*\\))?:\\s*(.*?)\\s*(?=\\s-\\s(?:ID|Summary|Time Taken|Project|Milestone|Date|Notes)\\b[^:]*:|$)').exec(t || '');
-    return m && known(m[1]) ? m[1] : '';
+    var m = new RegExp('(?:^|\\s)' + label + '(?:\\s*\\([^)]*\\))?:(.*?)(?=\\s*-\\s*(?:ID|Summary|Time Taken|Project|Milestone|Date|Notes)\\b[^:]*:|$)').exec(t || '');
+    var v = m ? m[1].replace(/^\s+|\s+$/g, '') : '';
+    return known(v) ? v : '';
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 

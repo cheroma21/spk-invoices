@@ -191,12 +191,12 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
   <table class="lines lines-fixed detail-tight" id="spk-lines">
     <thead>
       <tr>
-        <th style="width:23%">Task</th>
-        <th style="width:11%">Date</th>
+        <th style="width:30%">Task</th>
+        <th style="width:10%">Date</th>
         <th>Notes</th>
-        <th class="num" style="width:8%">Hours</th>
-        <th class="num" style="width:10%">Rate</th>
-        <th class="num" style="width:12%">Amount</th>
+        <th class="num" style="width:6%">Hours</th>
+        <th class="num" style="width:9%">Rate</th>
+        <th class="num" style="width:11%">Amount</th>
       </tr>
     </thead>
     <tbody>
@@ -227,12 +227,14 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return (neg ? '-$' : '$') + p[0] + '.' + p[1];
   }
-  /* Value after "Label:" in the line text, up to the next known " - Label:" (ID, Summary, Time Taken,
+  /* Value after "Label:" in the line text, up to the next known "- Label:" (ID, Summary, Time Taken,
      Project, Milestone, Date, Notes) or the end, so task names like "Analyst - Onsite: Pat" stay whole.
-     Ignored if Halo printed the variable name instead of a value. */
+     An empty part (e.g. "Milestone: - Date:") gives an empty value. Ignored if Halo printed the variable
+     name instead of a value. */
   function field(t, label) {
-    var m = new RegExp(label + '(?:\\s*\\([^)]*\\))?:\\s*(.*?)\\s*(?=\\s-\\s(?:ID|Summary|Time Taken|Project|Milestone|Date|Notes)\\b[^:]*:|$)').exec(t || '');
-    return m && known(m[1]) ? m[1] : '';
+    var m = new RegExp('(?:^|\\s)' + label + '(?:\\s*\\([^)]*\\))?:(.*?)(?=\\s*-\\s*(?:ID|Summary|Time Taken|Project|Milestone|Date|Notes)\\b[^:]*:|$)').exec(t || '');
+    var v = m ? m[1].replace(/^\s+|\s+$/g, '') : '';
+    return known(v) ? v : '';
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -282,7 +284,11 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
 
   /* Project: agreement reference, else the first line's project (parent ticket), else the invoice Reference. */
   var cref = text(el('spk-contractref')), ref = text(el('spk-ref'));
-  var project = known(cref) ? cref : (lines.length && lines[0].project) ? lines[0].project : ref;
+  var firstProj = '';
+  for (i = 0; i < lines.length && !firstProj; i++) firstProj = lines[i].project;
+  var project = known(cref) ? cref : firstProj || ref;
+  /* A line whose text has no project or milestone goes under the invoice's project. */
+  for (i = 0; i < lines.length; i++) if (!lines[i].phase) lines[i].phase = project || '';
   if (project) { el('spk-project').innerHTML = esc(project); show('row-project', true); }
   if (!ref || ref === project) show('row-ref', false);
   if (!text(el('spk-po'))) show('row-po', false);
