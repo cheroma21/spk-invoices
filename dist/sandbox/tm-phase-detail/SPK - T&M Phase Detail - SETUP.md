@@ -51,7 +51,7 @@ None. Leave the Reports section on the Details tab empty.
 
 Generate test invoices in the sandbox, print them with this template, and check:
 
-- [ ] Page 1: header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then a Summary with one row per Phase / Task (Hours, Amount), Total Hours and Total.
+- [ ] Page 1: header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then a Summary with one row per Task across all phases (Hours, Rate, Amount; Rate is the average if a task has mixed rates), Total Hours and Total.
 - [ ] With the invoice's Phase custom field filled, Phase shows under Project in the header and as the Phase on every summary row and page 2 header. With it empty, the Phase row is hidden.
 - [ ] Page 2 starts on a new page: a full-width header row per Phase (the milestone), then one row per time entry: Task, Date, Notes, Hours, Rate (e.g. $46.00/hr), Amount.
 - [ ] Each task's entries are in date order and end with a Sub-total (hours and amount). A Total row closes the table and matches the invoice total.

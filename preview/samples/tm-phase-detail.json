@@ -9,7 +9,7 @@
     "CUSTOMERPONUMBER": "PO-2000001",
     "REFERENCE": "",
     "CONTRACTREF": "$CONTRACTREF",
-    "INVOICENOTE": "",
+    "INVOICENOTE": "OPEX - FY27 operating budget",
     "AREA": "Example State Agency",
     "INVOICEADDRESS1": "500 Sample Street",
     "INVOICEADDRESS2": "",
@@ -21,7 +21,7 @@
     "INVOICETOTAL": "$2,944.00",
     "INVOICEPAIDANDCREDITTOTAL": "$0.00",
     "INVOICEDUETOTAL": "$2,944.00",
-    "CFINVOICEPHASE": "Task Order 5000001"
+    "CFINVOICEPHASE": "$CFinvoicephase"
   },
   "lines": [
     [

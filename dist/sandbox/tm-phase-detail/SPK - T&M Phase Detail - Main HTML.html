@@ -157,15 +157,15 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
        header and used as the Phase for every line; when empty, each line's milestone, else project, is used. -->
   <div id="spk-invphase" style="display:none">$CFinvoicephase</div>
 
-  <!-- Page 1: one row per Phase / Task. Filled by the script from the time lines on page 2. -->
+  <!-- Page 1: one row per Task (all phases and entries combined). Filled by the script from the time lines on page 2. -->
   <div id="spk-summary-wrap" style="display:none">
     <div class="banner-txt">Summary</div>
     <table class="lines lines-fixed" id="spk-summary">
       <thead>
         <tr>
-          <th style="width:30%">Phase</th>
           <th>Task</th>
-          <th class="num" style="width:11%">Hours</th>
+          <th class="num" style="width:12%">Hours</th>
+          <th class="num" style="width:14%">Rate</th>
           <th class="num" style="width:16%">Amount</th>
         </tr>
       </thead>
@@ -299,7 +299,7 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
       T.items.push(L); T.hours += L.hours; T.amount += L.amount; P.hours += L.hours; P.amount += L.amount;
     }
 
-    var html = '', sumHtml = '', totH = 0, totA = 0, alt = false, s = 0;
+    var html = '', sumHtml = '', totH = 0, totA = 0, alt = false;
     for (i = 0; i < phases.length; i++) {
       var Ph = phases[i];
       if (Ph.name) html += '<tr class="group"><td colspan="6" style="text-align:left">' + esc(Ph.name) + '</td></tr>';
@@ -315,8 +315,6 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
         }
         html += '<tr class="subtotal"><td colspan="3" style="text-align:right">Sub-total</td><td class="num">' + fmtHours(Tk.hours) +
                 '</td><td></td><td class="num">' + money(Tk.amount) + '</td></tr>';
-        sumHtml += '<tr' + (s++ % 2 ? ' class="alt"' : '') + '><td>' + esc(Ph.name) + '</td><td>' + esc(Tk.name) + '</td><td class="num">' +
-                   fmtHours(Tk.hours) + '</td><td class="num">' + money(Tk.amount) + '</td></tr>';
       }
       totH += Ph.hours; totA += Ph.amount;
     }
@@ -324,6 +322,20 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
             '</td><td></td><td class="num">' + money(totA) + '</td></tr>';
     body.innerHTML = html;
 
+    /* Page 1 summary: one row per task across all phases. Rate is the task's rate, or the average
+       (amount / hours) if its entries were billed at different rates. */
+    var sums = [], bySum = {};
+    for (i = 0; i < lines.length; i++) {
+      var Ln = lines[i], S = bySum[Ln.task];
+      if (!S) { S = bySum[Ln.task] = { name: Ln.task, hours: 0, amount: 0, rate: Ln.rate, mixed: false }; sums.push(S); }
+      if (Math.abs(Ln.rate - S.rate) > 0.005) S.mixed = true;
+      S.hours += Ln.hours; S.amount += Ln.amount;
+    }
+    for (i = 0; i < sums.length; i++) {
+      var Sm = sums[i], r = Sm.mixed ? (Sm.hours ? Sm.amount / Sm.hours : 0) : Sm.rate;
+      sumHtml += '<tr' + (i % 2 ? ' class="alt"' : '') + '><td>' + esc(Sm.name) + '</td><td class="num">' + fmtHours(Sm.hours) +
+                 '</td><td class="num">' + (r ? money(r) + '/hr' : '') + '</td><td class="num">' + money(Sm.amount) + '</td></tr>';
+    }
     el('spk-summary').getElementsByTagName('tbody')[0].innerHTML = sumHtml;
     show('spk-summary-wrap', true);
     el('spk-hours').innerHTML = fmtHours(totH);

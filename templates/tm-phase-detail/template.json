@@ -38,7 +38,7 @@
   ],
   "reports": [],
   "tests": [
-    "Page 1: header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then a Summary with one row per Phase / Task (Hours, Amount), Total Hours and Total.",
+    "Page 1: header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then a Summary with one row per Task across all phases (Hours, Rate, Amount; Rate is the average if a task has mixed rates), Total Hours and Total.",
     "With the invoice's Phase custom field filled, Phase shows under Project in the header and as the Phase on every summary row and page 2 header. With it empty, the Phase row is hidden.",
     "Page 2 starts on a new page: a full-width header row per Phase (the milestone), then one row per time entry: Task, Date, Notes, Hours, Rate (e.g. $46.00/hr), Amount.",
     "Each task's entries are in date order and end with a Sub-total (hours and amount). A Total row closes the table and matches the invoice total.",
@@ -56,5 +56,5 @@
     "Only Item Name and Quantity are Halo detail columns, in that order. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.",
     "Named generically so it can be assigned to any client in Halo; the repo holds no customer data."
   ],
-  "description": "T&M / staff augmentation invoices: page 1 Phase / Task summary, page 2 time entries (task, date, notes, hours, rate, amount) under each Phase. Source: github cheroma21/spk-invoices, templates/tm-phase-detail."
+  "description": "T&M / staff augmentation invoices: page 1 Task summary (hours, rate, amount), page 2 time entries (task, date, notes, hours, rate, amount) under each Phase. Source: github cheroma21/spk-invoices, templates/tm-phase-detail."
 }
