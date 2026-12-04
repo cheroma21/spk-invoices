@@ -52,6 +52,7 @@ None. Leave the Reports section on the Details tab empty.
 Generate test invoices in the sandbox, print them with this template, and check:
 
 - [ ] Page 1: header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then a Summary with one row per Phase / Task (Hours, Amount), Total Hours and Total.
+- [ ] With the invoice's Phase custom field filled, Phase shows under Project in the header and as the Phase on every summary row and page 2 header. With it empty, the Phase row is hidden.
 - [ ] Page 2 starts on a new page: a full-width header row per Phase (the milestone), then one row per time entry: Task, Date, Notes, Hours, Rate (e.g. $46.00/hr), Amount.
 - [ ] Each task's entries are in date order and end with a Sub-total (hours and amount). A Total row closes the table and matches the invoice total.
 - [ ] Notes show the time entry's note in full, with line breaks.
@@ -63,7 +64,7 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - Not tested in Halo yet. Built on the same approach as T&M Daily Summary, which was tested in the sandbox.
 - No Report Center reports. A script reads Halo's individual time lines (printed on page 2) and rebuilds them grouped by Phase and Task, and fills the page 1 summary.
 - Needs the Charge Rate invoice description (Configuration > Billing > Charge Rates) to end with: " - Project: $PARENT_SYMPTOM - Milestone: <milestone value> - Date: $ACTIONWHEN{MM/dd/yyyy} - Notes: $ACTIONNOTE". Notes must be last. Task comes from Halo's existing "Summary:" part (the task ticket's summary). T&M Daily Summary reads the same text, so one description format serves both.
-- Halo documents no milestone variable. Until one is found (or a Phase custom field is used, e.g. $CFphase), Phase shows the project name.
+- Halo has no milestone variable: milestones are linked to tasks in their own table, not a ticket field. Phase therefore comes from an invoice custom field named "invoicephase" (label "Phase", Configuration > Custom Objects > Custom Fields, on Invoices), printed as $CFinvoicephase. When filled it shows as Phase in the header and is the Phase for every line. When empty, each line's Milestone value is used if the Charge Rate description has one, else the project name. The $CF variable on an invoice template is not yet confirmed in the sandbox.
 - Rate is the line's unit price ($PRICE) in the row HTML; if blank it's worked out as amount / hours.
 - One row per time entry (notes differ per entry), not one per day.
 - Only Item Name and Quantity are Halo detail columns, in that order. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.

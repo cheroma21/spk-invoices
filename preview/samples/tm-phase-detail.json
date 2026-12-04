@@ -20,7 +20,8 @@
     "INVOICETAXTOTAL": "$0.00",
     "INVOICETOTAL": "$2,944.00",
     "INVOICEPAIDANDCREDITTOTAL": "$0.00",
-    "INVOICEDUETOTAL": "$2,944.00"
+    "INVOICEDUETOTAL": "$2,944.00",
+    "CFINVOICEPHASE": "Task Order 5000001"
   },
   "lines": [
     [

@@ -29,7 +29,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | 1a | Recurring (managed services) | **Done: tested in sandbox.** No reports. Item column from `$CONTRACTSUBTYPE`; Terms, period banner, hidden empty rows and payment rows by script |
 | 1b | Milestone | Built: ready for sandbox test. No reports. Project from `$CONTRACTREF` (falls back to Reference); Terms and payment rows by script |
 | 4a | T&M Daily Summary (customer-specific) | **Done: tested in sandbox** (Phase still shows the project until a milestone variable is found). No reports. Page 1 Phase / Task summary, page 2 daily totals (all agents) by script |
-| 4b | T&M Phase Detail (customer-specific) | Built, not tested in Halo. No reports. Page 1 Phase / Task summary, page 2 time entries (task, date, notes, hours, rate, amount) under each Phase |
+| 4b | T&M Phase Detail (customer-specific) | Built, not tested in Halo. No reports. Page 1 Phase / Task summary, page 2 time entries (task, date, notes, hours, rate, amount) under each Phase. Phase comes from an invoice custom field ($CFinvoicephase), since Halo has no milestone variable |
 | 3 | T&M Detailed | Not started |
 | 4 | LA Division of Admin | Covered by 4b (T&M Phase Detail) |
 | 5 | T&M Summarized | Not started |

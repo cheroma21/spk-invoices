@@ -22,6 +22,7 @@
     <tr id="row-terms" style="display:none"><td class="k">Terms:</td><td id="spk-terms"></td></tr>
     <tr><td class="k">Due Date:</td><td id="spk-duedate">$DUEDATE{MM/dd/yyyy}</td></tr>
     <tr id="row-project" style="display:none"><td class="k">Project:</td><td id="spk-project"></td></tr>
+    <tr id="row-phase" style="display:none"><td class="k">Phase:</td><td id="spk-phase"></td></tr>
     <tr id="row-ref"><td class="k">Reference:</td><td id="spk-ref">$REFERENCE</td></tr>
     <tr id="row-po"><td class="k">Customer PO:</td><td id="spk-po">$CUSTOMERPONUMBER</td></tr>
   </table>
@@ -36,6 +37,10 @@
 
   <!-- Project name sources, read by the script: agreement reference, else the invoice Reference. -->
   <div id="spk-contractref" style="display:none">$CONTRACTREF</div>
+
+  <!-- Phase: the invoice's "Phase" custom field (typed in on the invoice). When filled it is shown in the
+       header and used as the Phase for every line; when empty, each line's milestone, else project, is used. -->
+  <div id="spk-invphase" style="display:none">$CFinvoicephase</div>
 
   <!-- Page 1: one row per Phase / Task. Filled by the script from the time lines on page 2. -->
   <div id="spk-summary-wrap" style="display:none">
@@ -150,6 +155,14 @@
     var rate = num(text(c[4])) || (h ? amt / h : 0);
     lines.push({ date: d, project: proj, phase: mile || proj, task: field(head, 'Summary'),
                  notes: notesOf(desc), hours: h, rate: rate, amount: amt });
+  }
+
+  /* Phase from the invoice's custom field, when filled, applies to every line. */
+  var invPhase = text(el('spk-invphase'));
+  if (known(invPhase)) {
+    for (i = 0; i < lines.length; i++) lines[i].phase = invPhase;
+    el('spk-phase').innerHTML = esc(invPhase);
+    show('row-phase', true);
   }
 
   /* Project: agreement reference, else the first line's project (parent ticket), else the invoice Reference. */
