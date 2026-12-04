@@ -253,7 +253,8 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
   }
 
   /* Read Halo's time lines. Row HTML (Sub HTML) cells, in order:
-     0 and 1 empty, 2 description (Item Name), 3 hours (Quantity), 4 rate (unit price), 5 amount (line total).
+     0 and 1 empty, 2 line text (Item Name), 3 hours (Quantity), 4 line text again (Description: Halo's long
+     description, which may hold the full text when the Item Name is cut short), 5 rate (unit price), 6 amount (line total).
      Rows with no amount (Halo item group rows) are skipped. Task, Project, Milestone, Date and Notes come from
      the line text, which Halo builds from the Charge Rate description, e.g.
      "Analyst - ID: 0000170 - Summary: Support Analyst - Onsite: Pat Doe - Time Taken (HH:MM): 08:00
@@ -262,14 +263,15 @@ table, th, td { font-family: inherit; font-size: inherit; color: inherit; }
   var trs = body.getElementsByTagName('tr'), lines = [], i;
   for (i = 0; i < trs.length; i++) {
     var c = trs[i].getElementsByTagName('td');
-    if (c.length < 6 || text(c[5]) === '') continue;
-    var desc = text(c[2]);
+    if (c.length < 7 || text(c[6]) === '') continue;
+    var desc = text(c[2]), longDesc = text(c[4]);
+    if (known(longDesc) && longDesc.length > desc.length) desc = longDesc;
     var head = desc.replace(/\s-\sNotes:[\s\S]*$/, '');
     var d = date(field(head, 'Date')) || date(head);
     var proj = field(head, 'Project'), mile = field(head, 'Milestone');
     var h = hours(text(c[3])) || hours(field(head, 'Time Taken'));
-    var amt = num(text(c[5]));
-    var rate = num(text(c[4])) || (h ? amt / h : 0);
+    var amt = num(text(c[6]));
+    var rate = num(text(c[5])) || (h ? amt / h : 0);
     lines.push({ date: d, project: proj, phase: mile || proj, task: field(head, 'Summary'),
                  notes: notesOf(desc), hours: h, rate: rate, amount: amt });
   }

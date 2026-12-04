@@ -34,6 +34,7 @@ Delete the stock columns, then add these in order:
 |---|---|---|---|---|
 | 1 | Item Name (`NAME`) | Description | left |  |
 | 2 | Quantity (`QUANTITY`) | Hours | right |  |
+| 3 | Description (`DESCRIPTION`) | Detail | left |  |
 
 ### Pages
 
@@ -67,6 +68,6 @@ Generate test invoices in the sandbox, print them with this template, and check:
 - Halo has no milestone variable: milestones are linked to tasks in their own table, not a ticket field. Phase therefore comes from an invoice custom field named "invoicephase" (label "Phase", Configuration > Custom Objects > Custom Fields, on Invoices), printed as $CFinvoicephase. When filled it shows as Phase in the header and is the Phase for every line. When empty, each line's Milestone value is used if the Charge Rate description has one, else the project name. The $CF variable on an invoice template is not yet confirmed in the sandbox.
 - Rate is the line's unit price ($PRICE) in the row HTML; if blank it's worked out as amount / hours.
 - One row per time entry (notes differ per entry), not one per day.
-- Only Item Name and Quantity are Halo detail columns, in that order. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.
 - Named generically so it can be assigned to any client in Halo; the repo holds no customer data.
-- Halo appears to cut each invoice line's text at about 255 characters (seen in the sandbox: notes cut off at the same point on every line from one charge rate). Notes come last, so they are what gets cut. Keep the Charge Rate description short: drop "ID: $FAULTID" and "Time Taken (HH:MM): ..." (hours come from Quantity), e.g. "<Rate name> - Summary: $SYMPTOM - Project: $PARENT_SYMPTOM - Date: $ACTIONWHEN{MM/dd/yyyy} - Notes: $ACTIONNOTE".
+- Halo appears to cut each invoice line's text at about 255 characters (seen in the sandbox: notes cut off at the same point on every line from one charge rate). Notes come last, so they are what gets cut. If Description is cut short too, the only fix is a shorter Charge Rate description: drop "ID: $FAULTID" and "Time Taken (HH:MM): ..." (hours come from Quantity), e.g. "<Rate name> - Summary: $SYMPTOM - Project: $PARENT_SYMPTOM - Date: $ACTIONWHEN{MM/dd/yyyy} - Notes: $ACTIONNOTE".
+- Detail columns, in order: Item Name, Quantity, Description. Description (Halo's long description) is read in case it holds the full line text when the Item Name is cut short; the longer of the two is used. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.
