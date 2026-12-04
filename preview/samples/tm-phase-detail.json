@@ -1,0 +1,79 @@
+{
+  "_comment": "Fictional data: two staff augmentation analysts, four days each, under one task order.",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "PAGEBREAK": "<div style=\"page-break-after:always\"></div>",
+    "INVOICEID": "200710",
+    "INVOICEDATE": "12/04/2026",
+    "DUEDATE": "01/03/2027",
+    "CUSTOMERPONUMBER": "PO-2000001",
+    "REFERENCE": "",
+    "CONTRACTREF": "$CONTRACTREF",
+    "INVOICENOTE": "",
+    "AREA": "Example State Agency",
+    "INVOICEADDRESS1": "500 Sample Street",
+    "INVOICEADDRESS2": "",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, LA",
+    "INVOICEPOSTCODE": "70005",
+    "INVOICESUBTOTAL": "$2,944.00",
+    "INVOICETAXTOTAL": "$0.00",
+    "INVOICETOTAL": "$2,944.00",
+    "INVOICEPAIDANDCREDITTOTAL": "$0.00",
+    "INVOICEDUETOTAL": "$2,944.00"
+  },
+  "lines": [
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Pat Doe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/01/2026 - Notes: Equipment deliveries to field office",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Pat Doe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/02/2026 - Notes: Onboarding support for new hires",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Pat Doe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/03/2026 - Notes: Desk-side support, building A",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Pat Doe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/04/2026 - Notes: Imaged and deployed 6 laptops",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Sam Roe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/01/2026 - Notes: Equipment deliveries to field office",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Sam Roe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/02/2026 - Notes: Onboarding support for new hires",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Sam Roe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/03/2026 - Notes: Desk-side support, building A",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ],
+    [
+      "Support Analyst - ID: 0000123 - Summary: Support Analyst - Onsite: Sam Roe - Time Taken (HH:MM): 08:00 - Project: Example Project 1001 - Milestone: Task Order 5000001 - Date: 12/04/2026 - Notes: Imaged and deployed 6 laptops",
+      "8.00",
+      "$46.00",
+      "$368.00"
+    ]
+  ],
+  "lineVars": [
+    "PRICE",
+    "SUM_PRICE"
+  ]
+}

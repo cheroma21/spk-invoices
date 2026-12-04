@@ -1,0 +1,59 @@
+{
+  "haloName": "SPK - T&M Phase Detail",
+  "usedFor": "Customer-specific staff augmentation / T&M invoices: page 1 summary by Phase (milestone) and Task, page 2 every time entry with task, date, notes, hours, rate and amount under its Phase.",
+  "base": "Basic Invoice Pdf (Halo template id 6)",
+  "settings": {
+    "Type": "Invoice",
+    "Orientation": "Portrait",
+    "Margin": 10,
+    "Include Header": "No",
+    "Include Footer": "Yes, HTML",
+    "Footer Height": 20,
+    "Override page width (inches)": 8.5,
+    "Override page height (inches)": 11
+  },
+  "pages": [
+    {
+      "name": "Invoice",
+      "source": "page-1.html",
+      "subhtml": "<tr>\n\t<td></td>\n\t<td></td>\n\t$DETAILSLINE\n\t<td class=\"num\">$PRICE</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t<td></td>\n\t<td></td>\n\t$DETAILSLINE\n\t<td class=\"num\">$PRICE</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
+    }
+  ],
+  "detailColumns": [
+    {
+      "sequence": 1,
+      "field": "Item Name",
+      "systemUse": "NAME",
+      "title": "Description",
+      "align": "left"
+    },
+    {
+      "sequence": 2,
+      "field": "Quantity",
+      "systemUse": "QUANTITY",
+      "title": "Hours",
+      "align": "right"
+    }
+  ],
+  "reports": [],
+  "tests": [
+    "Page 1: header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then a Summary with one row per Phase / Task (Hours, Amount), Total Hours and Total.",
+    "Page 2 starts on a new page: a full-width header row per Phase (the milestone), then one row per time entry: Task, Date, Notes, Hours, Rate (e.g. $46.00/hr), Amount.",
+    "Each task's entries are in date order and end with a Sub-total (hours and amount). A Total row closes the table and matches the invoice total.",
+    "Notes show the time entry's note in full, with line breaks.",
+    "If Phase shows the project name instead of the milestone, the Charge Rate description has no working milestone value yet (see notes).",
+    "Footer shows Page 1 of N on every page; long invoices flow onto page 3 and beyond with the table header repeated."
+  ],
+  "notes": [
+    "Not tested in Halo yet. Built on the same approach as T&M Daily Summary, which was tested in the sandbox.",
+    "No Report Center reports. A script reads Halo's individual time lines (printed on page 2) and rebuilds them grouped by Phase and Task, and fills the page 1 summary.",
+    "Needs the Charge Rate invoice description (Configuration > Billing > Charge Rates) to end with: \" - Project: $PARENT_SYMPTOM - Milestone: <milestone value> - Date: $ACTIONWHEN{MM/dd/yyyy} - Notes: $ACTIONNOTE\". Notes must be last. Task comes from Halo's existing \"Summary:\" part (the task ticket's summary). T&M Daily Summary reads the same text, so one description format serves both.",
+    "Halo documents no milestone variable. Until one is found (or a Phase custom field is used, e.g. $CFphase), Phase shows the project name.",
+    "Rate is the line's unit price ($PRICE) in the row HTML; if blank it's worked out as amount / hours.",
+    "One row per time entry (notes differ per entry), not one per day.",
+    "Only Item Name and Quantity are Halo detail columns, in that order. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.",
+    "Named generically so it can be assigned to any client in Halo; the repo holds no customer data."
+  ],
+  "description": "T&M / staff augmentation invoices: page 1 Phase / Task summary, page 2 time entries (task, date, notes, hours, rate, amount) under each Phase. Source: github cheroma21/spk-invoices, templates/tm-phase-detail."
+}
