@@ -31,7 +31,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | 4a | T&M Daily Summary (customer-specific) | **Done: tested in sandbox** (Phase still shows the project until a milestone variable is found). No reports. Page 1 Phase / Task summary, page 2 daily totals (all agents) by script |
 | 4b | T&M Phase Detail (customer-specific) | Built, not tested in Halo. No reports. Page 1 Phase / Task summary, page 2 time entries (task, date, notes, hours, rate, amount) under each Phase |
 | 3 | T&M Detailed | Not started |
-| 4 | LA Division of Admin | Not started |
+| 4 | LA Division of Admin | Covered by 4b (T&M Phase Detail) |
 | 5 | T&M Summarized | Not started |
 
 ## Workflow
