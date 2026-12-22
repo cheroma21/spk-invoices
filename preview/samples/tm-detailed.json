@@ -1,0 +1,66 @@
+{
+  "_comment": "Fictional data: two tasks, two agents, entries out of date order, one long note.",
+  "variables": {
+    "ORLOGOSRC": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><text x='0' y='44' font-family='Arial' font-weight='bold' font-size='44'><tspan fill='%23003830'>spark</tspan><tspan fill='%2381BE41'>hound</tspan></text></svg>",
+    "PAGEBREAK": "<div style=\"page-break-after:always\"></div>",
+    "INVOICEID": "200720",
+    "INVOICEDATE": "12/04/2026",
+    "DUEDATE": "01/03/2027",
+    "CUSTOMERPONUMBER": "",
+    "REFERENCE": "",
+    "CONTRACTREF": "$CONTRACTREF",
+    "INVOICENOTE": "",
+    "AREA": "Example Manufacturing Co.",
+    "INVOICEADDRESS1": "500 Sample Street",
+    "INVOICEADDRESS2": "",
+    "INVOICEADDRESS3": "",
+    "INVOICEADDRESS4": "Anytown, LA",
+    "INVOICEPOSTCODE": "70005",
+    "INVOICESUBTOTAL": "$3,000.00",
+    "INVOICETAXTOTAL": "$0.00",
+    "INVOICETOTAL": "$3,000.00",
+    "INVOICEPAIDANDCREDITTOTAL": "$0.00",
+    "INVOICEDUETOTAL": "$3,000.00"
+  },
+  "lines": [
+    [
+      "Consultant - ID: 0000201 - Summary: Power Platform Development - Time Taken (HH:MM): 08:00 - Project: Example App Enhancements - Agent: Pat Doe - Date: 12/02/2026 - Notes: Added prior-year and two-year increase fields to the calculation form",
+      "8.00",
+      "Consultant - ID: 0000201 - Summary: Power Platform Development - Time Taken (HH:MM): 08:00 - Project: Example App Enhancements - Agent: Pat Doe - Date: 12/02/2026 - Notes: Added prior-year and two-year increase fields to the calculation form",
+      "$100.00",
+      "$800.00"
+    ],
+    [
+      "Consultant - ID: 0000201 - Summary: Power Platform Development - Time Taken (HH:MM): 08:00 - Project: Example App Enhancements - Agent: Pat Doe - Date: 12/01/2026 - Notes: Built the data model for the new increase fields",
+      "8.00",
+      "Consultant - ID: 0000201 - Summary: Power Platform Development - Time Taken (HH:MM): 08:00 - Project: Example App Enhancements - Agent: Pat Doe - Date: 12/01/2026 - Notes: Built the data model for the new increase fields",
+      "$100.00",
+      "$800.00"
+    ],
+    [
+      "Consultant - ID: 0000201 - Summary: Power Platform Development - Time Taken (HH:MM): 04:00 - Project: Example App Enhancements - Agent: Pat Doe - Date: 12/04/2026 - Notes: Testing and fixes",
+      "4.00",
+      "Consultant - ID: 0000201 - Summary: Power Platform Development - Time Taken (HH:MM): 04:00 - Project: Example App Enhancements - Agent: Pat Doe - Date: 12/04/2026 - Notes: Testing and fixes",
+      "$100.00",
+      "$400.00"
+    ],
+    [
+      "Senior Consultant - ID: 0000202 - Summary: Data Engineering - Time Taken (HH:MM): 01:00 - Project: Example App Enhancements - Agent: Sam Roe - Date: 12/01/2026 - Notes: Investigated a data issue where inactive employees showed as active",
+      "1.00",
+      "Senior Consultant - ID: 0000202 - Summary: Data Engineering - Time Taken (HH:MM): 01:00 - Project: Example App Enhancements - Agent: Sam Roe - Date: 12/01/2026 - Notes: Investigated a data issue where inactive employees showed as active",
+      "$200.00",
+      "$200.00"
+    ],
+    [
+      "Senior Consultant - ID: 0000202 - Summary: Data Engineering - Time Taken (HH:MM): 04:00 - Project: Example App Enhancements - Agent: Sam Roe - Date: 12/03/2026 - Notes: Updated the employee ingestion pipeline to include active/inactive status for every employee record, reloaded the history so the status is correct for all prior periods, and confirmed the counts with the client's HR team",
+      "4.00",
+      "Senior Consultant - ID: 0000202 - Summary: Data Engineering - Time Taken (HH:MM): 04:00 - Project: Example App Enhancements - Agent: Sam Roe - Date: 12/03/2026 - Notes: Updated the employee ingestion pipeline to include active/inactive status for every employee record, reloaded the history so the status is correct for all prior periods, and confirmed the counts with the client's HR team",
+      "$200.00",
+      "$800.00"
+    ]
+  ],
+  "lineVars": [
+    "PRICE",
+    "SUM_PRICE"
+  ]
+}
