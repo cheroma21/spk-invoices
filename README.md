@@ -32,7 +32,7 @@ Everything that gets pasted into Halo lives here. No real customer or invoice da
 | 4b | T&M Phase Detail (customer-specific) | Built, not tested in Halo. No reports. Page 1 Task summary (hours, rate, amount), page 2 time entries (task, date, notes, hours, rate, amount) under each Phase. Phase comes from an invoice custom field ($CFinvoicephase), since Halo has no milestone variable |
 | 3 | T&M Detail with Notes (generic) | Built, not tested in Halo. No reports. One table: Task header, User row, then entries (date, notes, hours, total). User needs an Agent part in the Charge Rate description |
 | 4 | LA Division of Admin | Covered by 4b (T&M Phase Detail) |
-| 5 | T&M Summarized | Not started |
+| 5 | T&M Summary (generic) | Built, not tested in Halo. No reports. One row per Task and User: hours, rate, total; no notes. User needs an Agent part in the Charge Rate description |
 
 ## Workflow
 

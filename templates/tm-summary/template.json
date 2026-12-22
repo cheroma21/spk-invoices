@@ -1,0 +1,65 @@
+{
+  "haloName": "SPK - T&M Summary",
+  "usedFor": "Generic time and materials invoices: one row per Task and User with total hours, rate and charges. No notes or dates.",
+  "base": "Basic Invoice Pdf (Halo template id 6)",
+  "settings": {
+    "Type": "Invoice",
+    "Orientation": "Portrait",
+    "Margin": 10,
+    "Include Header": "No",
+    "Include Footer": "Yes, HTML",
+    "Footer Height": 20,
+    "Override page width (inches)": 8.5,
+    "Override page height (inches)": 11
+  },
+  "pages": [
+    {
+      "name": "Invoice",
+      "source": "page-1.html",
+      "subhtml": "<tr>\n\t<td></td>\n\t<td></td>\n\t$DETAILSLINE\n\t<td class=\"num\">$PRICE</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>",
+      "subhtml2": "<tr class=\"alt\">\n\t<td></td>\n\t<td></td>\n\t$DETAILSLINE\n\t<td class=\"num\">$PRICE</td>\n\t<td class=\"num\">$SUM_PRICE</td>\n</tr>"
+    }
+  ],
+  "detailColumns": [
+    {
+      "sequence": 1,
+      "field": "Item Name",
+      "systemUse": "NAME",
+      "title": "Description",
+      "align": "left"
+    },
+    {
+      "sequence": 2,
+      "field": "Quantity",
+      "systemUse": "QUANTITY",
+      "title": "Hours",
+      "align": "right"
+    },
+    {
+      "sequence": 3,
+      "field": "Description",
+      "systemUse": "DESCRIPTION",
+      "title": "Detail",
+      "align": "left"
+    }
+  ],
+  "reports": [],
+  "tests": [
+    "Header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then the summary table and totals.",
+    "Table: Task | User | Hours | Rate | Total. One row per Task and User, with every time entry for that pair added up. The task name shows on its first row only.",
+    "A task worked by more than one user ends with a Sub-total row.",
+    "Rate shows as e.g. $100.00/hr; if one user's entries on a task had different rates, it's the average (total / hours).",
+    "Totals block: Total Hours and Total, matching the invoice total.",
+    "If User is blank, the Charge Rate description has no working Agent part yet (see notes): each task then shows one row with its totals."
+  ],
+  "notes": [
+    "Built from SPK - T&M Detail with Notes, which uses the same approach as the T&M templates tested in UAT. Not tested in Halo itself yet.",
+    "No Report Center reports. A script reads Halo's individual time lines and replaces them with one row per Task and User.",
+    "Reads the labour line text Halo builds from each Charge Rate's invoice description: Task from \"Summary:\", Project from \"Project:\". Production's charge rates already have these (updated 2026-12-22). Notes and dates are not shown.",
+    "User comes from an \"Agent:\" part of the line text, e.g. \" - Agent: <agent variable>\" placed before \" - Date:\". The charge rates don't have it yet, and no time-entry agent variable has been confirmed in Halo. Without it, User is blank and each task gets one row.",
+    "Hours come from the line's Quantity, Rate from $PRICE (or total / hours), Total from $SUM_PRICE.",
+    "Detail columns, in order: Item Name, Quantity, Description. The empty first two cells, Rate and Amount are in the row HTML. Don't add more detail columns or the cells shift.",
+    "Generic: assign it to any client in Halo. The repo holds no customer data."
+  ],
+  "description": "Generic T&M invoices: hours, rate and charges per Task and User, no notes. Source: github cheroma21/spk-invoices, templates/tm-summary."
+}
