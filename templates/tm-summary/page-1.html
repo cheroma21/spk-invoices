@@ -164,10 +164,9 @@
                 '</td><td class="num">' + money(Us.amount) + '</td></tr>';
         alt = !alt;
       }
-      if (Tk.users.length > 1) {
-        html += '<tr class="subtotal"><td colspan="2" style="text-align:right">Sub-total</td><td class="num">' + fmtHours(Tk.hours) +
-                '</td><td></td><td class="num">' + money(Tk.amount) + '</td></tr>';
-      }
+      /* Sub-total for every task. */
+      html += '<tr class="subtotal"><td colspan="2" style="text-align:right">Sub-total</td><td class="num">' + fmtHours(Tk.hours) +
+              '</td><td></td><td class="num">' + money(Tk.amount) + '</td></tr>';
     }
     body.innerHTML = html;
     el('spk-hours').innerHTML = fmtHours(totH);

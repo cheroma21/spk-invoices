@@ -47,7 +47,7 @@
   "tests": [
     "Header facts (Invoice #, Date, Terms, Due Date, Project, Customer PO), To / From, Invoice Notes (only when filled), then the summary table and totals.",
     "Table: Task | User | Hours | Rate | Total. One row per Task and User, with every time entry for that pair added up. The task name shows on its first row only.",
-    "A task worked by more than one user ends with a Sub-total row.",
+    "Every task ends with a Sub-total row (hours and total).",
     "Rate shows as e.g. $100.00/hr; if one user's entries on a task had different rates, it's the average (total / hours).",
     "Totals block: Total Hours and Total, matching the invoice total.",
     "If User is blank, the Charge Rate description has no working Agent part yet (see notes): each task then shows one row with its totals."
