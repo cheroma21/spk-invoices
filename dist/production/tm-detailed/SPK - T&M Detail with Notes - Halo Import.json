@@ -1,6 +1,6 @@
 {
   "id": null,
-  "name": "SPK - T&M Detailed",
+  "name": "SPK - T&M Detail with Notes",
   "type": 54,
   "description": "Generic T&M invoices: time entries grouped by Task and User, with date, notes, hours and total. Source: github cheroma21/spk-invoices, templates/tm-detailed.",
   "orientation": 0,

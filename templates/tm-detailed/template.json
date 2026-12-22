@@ -1,5 +1,5 @@
 {
-  "haloName": "SPK - T&M Detailed",
+  "haloName": "SPK - T&M Detail with Notes",
   "usedFor": "Generic time and materials invoices: one table with a header row per Task, the User (agent) under it, then each time entry with date, notes, hours and total.",
   "base": "Basic Invoice Pdf (Halo template id 6)",
   "settings": {
